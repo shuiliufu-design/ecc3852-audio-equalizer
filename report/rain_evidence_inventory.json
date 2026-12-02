@@ -1,0 +1,336 @@
+{
+  "record_kind": "rain_whole_song_report_evidence_snapshot",
+  "date_local": "2026-12-03",
+  "timezone": "Asia/Kuala_Lumpur",
+  "report_path": "report/draft.md",
+  "report_sha256": "625d969bc0daf4fa3ec252a287991cc0c00605c329f22817e9fc62cfa48ab494",
+  "scope": "Whole-song numerical measurements of the supplied 128 kbps MP3; release/acquisition provenance and music player observations pending.",
+  "source_identity": {
+    "path": "audio/original/找自己 - 陶喆.mp3",
+    "sha256": "934fef1267b37501804419485697f84aaa6f7e5aa2439aff000aa0ee9c0e0b71",
+    "codec": "MPEG Layer III",
+    "bit_rate_kbps": 128,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "decoded_samples_per_channel": 13437564,
+    "duration_s": 304.70666666666665,
+    "source_confirmation_date_local": null,
+    "source_confirmation_evidence": "Embedded title, artist and album tags match the selection. The decoded frame count matches the previous Apple Music metadata. The preserved local copy matched the supplied MP3 byte for byte."
+  },
+  "source_hash_checked": true,
+  "review_hash_and_config_hash_match": true,
+  "saved_run_created_utc": "2026-12-02T15:58:15.040158+00:00",
+  "schema_version": 2,
+  "saved_run_formal_flag": false,
+  "source_review_status": "analysis_completed_source_review_pending",
+  "source_provenance_confirmed": false,
+  "range": {
+    "path": "/Users/ma/Documents/ChatGPT/ECC3852 Assignment/audio/original/找自己 - 陶喆.mp3",
+    "sha256": "934fef1267b37501804419485697f84aaa6f7e5aa2439aff000aa0ee9c0e0b71",
+    "format": "MP3",
+    "subtype": "MPEG_LAYER_III",
+    "original_samples": 13437564,
+    "original_duration_s": 304.70666666666665,
+    "start_sample": 0,
+    "start_s": 0.0,
+    "end_sample_exclusive": 13437564,
+    "end_s_exclusive": 304.70666666666665,
+    "sample_rate_hz": 44100,
+    "channels": 2
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "soundfile": "0.14.0"
+  },
+  "analysis_settings": {
+    "window": "periodic Hann",
+    "window_samples": 1323,
+    "window_ms": 30.0,
+    "requested_window_ms": 30.0,
+    "hop_samples": 331,
+    "overlap_fraction_actual": 0.7498110355253212,
+    "nfft": 2048,
+    "frequency_bin_width_hz": 21.533203125,
+    "frame_step_s": 0.007505668934240363,
+    "frame_count": 40593,
+    "welch_window_samples": 8192,
+    "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+    "time_reference": "seconds from first input sample; centers of fully contained windows",
+    "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+    "significance_threshold_db": -40.0,
+    "psd_units": "sample_amplitude_squared_per_hz",
+    "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+  },
+  "key_measurements": {
+    "absolute_peak": {
+      "amplitude": 1.204724907875061,
+      "signed_value": 1.204724907875061,
+      "sample_index": 11543739,
+      "time_s": 261.7627891156463,
+      "channel": 2
+    },
+    "signed_maximum": {
+      "amplitude": 1.204724907875061,
+      "signed_value": 1.204724907875061,
+      "sample_index": 11543739,
+      "time_s": 261.7627891156463,
+      "channel": 2
+    },
+    "rms": 0.2656294696773431,
+    "rms_per_channel": [
+      0.26623136160755817,
+      0.26502621081477246
+    ],
+    "dc_per_channel": [
+      -6.004290464176729e-06,
+      -7.981758787912484e-06
+    ],
+    "strongest_time_frequency_bin": {
+      "frequency_hz": 86.1328125,
+      "time_s": 39.61489795918368,
+      "psd": 0.006655981912933678
+    },
+    "highest_significant_frequency": {
+      "frequency_hz": 16559.033203125,
+      "time_s": 199.0953514739229,
+      "threshold_db_relative_to_peak": -40.0,
+      "psd": 8.886869504234252e-07
+    },
+    "dominant_frequency_hz": 69.98291015625,
+    "band_power_fraction": {
+      "low": 0.5084117995339398,
+      "mid": 0.45162600250798746,
+      "high": 0.03996219795807282
+    }
+  },
+  "csv_json_cross_checks": [
+    {
+      "setting": "original",
+      "csv_json_columns_match": true,
+      "raw_peak_fs": 1.204724907875061,
+      "raw_rms_fs": 0.2656294696773431,
+      "export_gain_db": -5.758122983152819,
+      "estimated_export_peak_fs": 0.6208429307613352,
+      "decoded_export_peak_fs": 0.6208428144454956
+    },
+    {
+      "setting": "flat",
+      "csv_json_columns_match": true,
+      "raw_peak_fs": 1.204724907875061,
+      "raw_rms_fs": 0.2656294696773431,
+      "export_gain_db": -5.758122983152819,
+      "estimated_export_peak_fs": 0.6208429307613352,
+      "decoded_export_peak_fs": 0.6208428144454956
+    },
+    {
+      "setting": "bass_boost",
+      "csv_json_columns_match": true,
+      "raw_peak_fs": 1.8434431734252488,
+      "raw_rms_fs": 0.41045488736288177,
+      "export_gain_db": -5.758122983152819,
+      "estimated_export_peak_fs": 0.9499999999999998,
+      "decoded_export_peak_fs": 0.9500000476837158
+    },
+    {
+      "setting": "mid_cut",
+      "csv_json_columns_match": true,
+      "raw_peak_fs": 1.0873610301520573,
+      "raw_rms_fs": 0.24037451501258178,
+      "export_gain_db": -5.758122983152819,
+      "estimated_export_peak_fs": 0.5603606303334427,
+      "decoded_export_peak_fs": 0.5603605508804321
+    },
+    {
+      "setting": "treble_boost",
+      "csv_json_columns_match": true,
+      "raw_peak_fs": 1.6011949458792547,
+      "raw_rms_fs": 0.27959975853000385,
+      "export_gain_db": -5.758122983152819,
+      "estimated_export_peak_fs": 0.8251597990725769,
+      "decoded_export_peak_fs": 0.8251597881317139
+    }
+  ],
+  "derived_from_saved_values": {
+    "rms_formula": "20*log10(raw_rms_preset/raw_rms_flat)",
+    "band_percent_formula": "100*band_power_fraction",
+    "values": {
+      "flat": {
+        "rms_change_db_vs_flat": 0.0,
+        "band_power_percent": {
+          "low": 50.841179953393976,
+          "mid": 45.16260025079875,
+          "high": 3.9962197958072823
+        }
+      },
+      "bass_boost": {
+        "rms_change_db_vs_flat": 3.7797835208609016,
+        "band_power_percent": {
+          "low": 75.93263860179744,
+          "mid": 22.394090160024405,
+          "high": 1.6732712381781305
+        }
+      },
+      "mid_cut": {
+        "rms_change_db_vs_flat": -0.8677566842860572,
+        "band_power_percent": {
+          "low": 61.10723565097524,
+          "mid": 34.1819739519823,
+          "high": 4.710790397042422
+        }
+      },
+      "treble_boost": {
+        "rms_change_db_vs_flat": 0.44521073580254317,
+        "band_power_percent": {
+          "low": 45.892912884968034,
+          "mid": 42.31008400462034,
+          "high": 11.79700311041162
+        }
+      }
+    }
+  },
+  "export": {
+    "policy": "one_shared_attenuation_for_input_and_all_presets_never_boost",
+    "common_gain_linear": 0.5153399972914989,
+    "common_gain_db": -5.758122983152819,
+    "subtype": "PCM_24",
+    "peak_ceiling": 0.95,
+    "original_comparison_file": "comparison_original.wav",
+    "original_comparison_decoded_peak": 0.6208428144454956,
+    "plot_and_raw_analysis_reference": "before common export attenuation"
+  },
+  "figures": [
+    {
+      "figure_id": "M1",
+      "original_path": "outputs/music/david_tao_rain/full_song/01_original_analysis.png",
+      "report_copy": "report/figures/rain_full_song/01_original_analysis.png",
+      "sha256": "261e4321d22cc9809019a89173f5ce4d37003934be3c81889ea58ef6f9ae3342",
+      "unchanged_copy": true,
+      "visually_reviewed": true
+    },
+    {
+      "figure_id": "M2",
+      "original_path": "outputs/music/david_tao_rain/full_song/02_equalizer_responses.png",
+      "report_copy": "report/figures/rain_full_song/02_equalizer_responses.png",
+      "sha256": "9d08126018154c92e4dfb95c56310bd202db3192be61fc967bb996c9d0ee0a49",
+      "unchanged_copy": true,
+      "visually_reviewed": true
+    },
+    {
+      "figure_id": "M3",
+      "original_path": "outputs/music/david_tao_rain/full_song/03_psd_comparison.png",
+      "report_copy": "report/figures/rain_full_song/03_psd_comparison.png",
+      "sha256": "e1e83eae12ef0bc7ef02942fca9ba161cc265ef7e12907e4f7eac66f99381df0",
+      "unchanged_copy": true,
+      "visually_reviewed": true
+    },
+    {
+      "figure_id": "M4",
+      "original_path": "outputs/music/david_tao_rain/full_song/04_spectrogram_comparison.png",
+      "report_copy": "report/figures/rain_full_song/04_spectrogram_comparison.png",
+      "sha256": "67776f8bac20359940b2ba8ac6158b235af96d5720f4551b851e7aeda0d4dd07",
+      "unchanged_copy": true,
+      "visually_reviewed": true
+    }
+  ],
+  "display_note": {
+    "full_stft_frame_count": 40593,
+    "displayed_time_intervals": 1200,
+    "operation": "maximum PSD independently at each frequency over frames in a display interval",
+    "precise_event_times_source": "unaggregated results.json",
+    "waveform_note": "display samples are decimated; peak marker is calculated from all input samples"
+  },
+  "demo_range": {
+    "actual_start_sample": 3660300,
+    "actual_end_sample_exclusive": 4851000,
+    "start_s": 83.0,
+    "end_s_exclusive": 110.0,
+    "segment_choice_rationale": "A compact first-chorus excerpt with measured power in all three bands and a similar repeated passage about 64 seconds later.",
+    "output_directory": "outputs/music/david_tao_rain/demo_excerpt",
+    "results_sha256": "fb686ffdff1dc147d14c997dd38e54709a60350fb0229d98fb2df865cf6ded8f",
+    "config_used_sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+    "command": ".venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --start 83 --duration 27 --output outputs/music/david_tao_rain/demo_excerpt"
+  },
+  "independent_read_only_wav_review": {
+    "performed": true,
+    "no_dsp_rerun": true,
+    "files": 5,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "frames_each": 13437564,
+    "subtype": "PCM_24",
+    "decoded_peaks_match_saved_csv_json": true,
+    "four_preset_hashes_match_results": true,
+    "original_reference_and_flat_byte_identical": true
+  },
+  "saved_test_record": {
+    "path": "outputs/music/david_tao_rain/validation.log",
+    "command": ".venv/bin/python run.py test",
+    "tests": 55,
+    "elapsed_s": 1.447,
+    "result": "OK",
+    "rerun_by_report_update": false
+  },
+  "not_performed": [
+    "Whole-song DSP rerun",
+    "Test-suite rerun",
+    "New audio-device or GUI execution",
+    "Rain human listening",
+    "Rain screenshot review",
+    "New literature search"
+  ],
+  "review_record_change": "Only completion.report_updated changed to true; all provenance/player states and experiment metadata retained.",
+  "evidence_files": [
+    {
+      "path": "report/music_review_rain.json",
+      "sha256": "74bba9d5ccc12d400d79c6471a926b8335fc01f3d8386e7f5c6fb2e49cde6b64",
+      "bytes": 3287
+    },
+    {
+      "path": "outputs/music/david_tao_rain/full_song/results.json",
+      "sha256": "723daabb0cfff4cfdca9f56de529ac2082d6f837c42bf6f71855997e0ed43ac0",
+      "bytes": 18266
+    },
+    {
+      "path": "outputs/music/david_tao_rain/full_song/summary.csv",
+      "sha256": "d703b6c98263d2c1f99979bdc617b6f765c5950221e1bb56f949a37117ac6a40",
+      "bytes": 622
+    },
+    {
+      "path": "outputs/music/david_tao_rain/full_song/config_used.json",
+      "sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+      "bytes": 817
+    },
+    {
+      "path": "outputs/music/david_tao_rain/validation.log",
+      "sha256": "0e8febb9bc2e8932383a519831714c5c100806608e6612198379714151f65af9",
+      "bytes": 8477
+    },
+    {
+      "path": "src/ecc3852/analysis.py",
+      "sha256": "499c8288498c91cced0c68d09e6cad48b71ebf8a79b8496f048c0b2095b17717",
+      "bytes": 8458
+    },
+    {
+      "path": "src/ecc3852/plots.py",
+      "sha256": "7d6d4e0b7446c7b06f346bc82ffe07941c2a07fe7b7a317e063532691287b293",
+      "bytes": 5716
+    },
+    {
+      "path": "src/ecc3852/pipeline.py",
+      "sha256": "3379d35d5dc9c0fbe0a132d90d65fe16e3afe6f13339c6cdf454b56ba9bf6575",
+      "bytes": 10437
+    },
+    {
+      "path": "src/ecc3852/equalizer.py",
+      "sha256": "43855ea0f5236d32335ef6711203d8a317f84dec3730877ddaeb35984e0b901c",
+      "bytes": 8012
+    }
+  ],
+  "historical_snapshots_preserved": [
+    "report/evidence_inventory.json",
+    "report/verification.json"
+  ]
+}

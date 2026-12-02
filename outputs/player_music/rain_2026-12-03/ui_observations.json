@@ -1,0 +1,32 @@
+{
+  "date_local": "2026-12-03",
+  "input_file": "/Users/ma/Documents/ChatGPT/ECC3852 Assignment/outputs/music/david_tao_rain/demo_excerpt/comparison_original.wav",
+  "application": "Existing PlayerWindow through temporary local macOS app wrapper",
+  "interaction": "CUA keyboard navigation and native Open dialog; Tk content has no accessible control tree",
+  "observations": [
+    "Native Open audio dialog selected the exact WAV path",
+    "27 second duration and 44100 Hz / 2 channels shown",
+    "Playback advanced to 00:27 and showed ended state",
+    "Play / Resume restarted after EOF and progressed again",
+    "Mid +12 and -12 dB shown while playing",
+    "Bass +12 dB shown independently while playing",
+    "Treble -12 dB shown independently while playing",
+    "Bypass checked while playing at 00:26 and preserved Treble -12 dB slider",
+    "Visible MacBook Air speaker output, playback gain -18 dB, underflows 0 and protection not triggered",
+    "Bypass unchecked during playback restored retained Treble -12 dB setting",
+    "Reset and Stop returned all gains and playback position to zero"
+  ],
+  "human_listening": "pending user feedback",
+  "screenshot_files": [
+    "loaded_english_ui.png",
+    "first_playback_ended.png",
+    "mid_live.png",
+    "bass_live.png",
+    "mid_cut_live.png",
+    "treble_live.png",
+    "bypass_live.png",
+    "replay_ended.png",
+    "bypass_restored_live.png",
+    "stopped_reset_ui.png"
+  ]
+}

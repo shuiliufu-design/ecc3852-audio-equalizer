@@ -18,7 +18,23 @@ audio/demo/*.wav
 !audio/demo/synthetic_demo.wav
 audio/original/*
 !audio/original/.gitkeep
-outputs/music/
+# Selected Rain numerical evidence is shared; audio and other runs stay local.
+outputs/music/*
+!outputs/music/david_tao_rain/
+outputs/music/david_tao_rain/*
+!outputs/music/david_tao_rain/*.log
+!outputs/music/david_tao_rain/full_song/
+!outputs/music/david_tao_rain/demo_excerpt/
+outputs/music/david_tao_rain/full_song/*
+!outputs/music/david_tao_rain/full_song/results.json
+!outputs/music/david_tao_rain/full_song/summary.csv
+!outputs/music/david_tao_rain/full_song/config_used.json
+!outputs/music/david_tao_rain/full_song/README.md
+outputs/music/david_tao_rain/demo_excerpt/*
+!outputs/music/david_tao_rain/demo_excerpt/results.json
+!outputs/music/david_tao_rain/demo_excerpt/summary.csv
+!outputs/music/david_tao_rain/demo_excerpt/config_used.json
+!outputs/music/david_tao_rain/demo_excerpt/README.md
 outputs/**/*.wav
 outputs/integration/baseline_snapshot/
 outputs/github/*.jpg

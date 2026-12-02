@@ -1,15 +1,30 @@
-# 报告准备
+# Report workspace
 
-当前没有正式音乐结果，本目录只记录结构与证据需求。合成信号验证须明确标为 synthetic verification，不得写成对实际歌曲的发现。
+Updated 3 December 2026. The English [report draft](draft.md) now includes whole-song analysis and equalizer comparisons for David Tao's “找自己 (Rain),” using the supplied **128 kbps MP3**. Release and acquisition provenance remain pending. The numerical range is the full **304.706667 s** recording; **83–110 s (27 s)** is reserved for live demonstration. Music listening and screenshot evidence will be added after the player specialist provides it.
+
+| Current music deliverable | Purpose |
+| --- | --- |
+| [draft.md](draft.md) | English report; song measurements in §§3/6 and demonstration scope in §7.3 |
+| [music_review_rain.json](music_review_rain.json) | Input identity, full-song/excerpt ranges and separate completion states |
+| [rain_evidence_inventory.json](rain_evidence_inventory.json) | Checked source/results/configuration hashes, figure identities, numeric cross-checks and evidence limits |
+| [RAIN_REPORT_HANDOFF.md](RAIN_REPORT_HANDOFF.md) | Changed chapters, figures, verification and remaining evidence |
+| [Figure M1](figures/rain_full_song/01_original_analysis.png) | Whole-song waveform and Welch PSD |
+| [Figure M2](figures/rain_full_song/02_equalizer_responses.png) | Theoretical filter responses |
+| [Figure M3](figures/rain_full_song/03_psd_comparison.png) | Measured before/after Welch PSD |
+| [Figure M4](figures/rain_full_song/04_spectrogram_comparison.png) | Common-scale, peak-preserving time-frequency overview |
+
+The four figure files are unchanged copies of the saved full-song experiment. Original source metadata and numerical results remain in their experiment directories. Historical synthetic snapshots below are retained as dated records; they do not replace music evidence. [listening_log.csv](listening_log.csv) contains synthetic feedback, with no Rain listening entry added by this report update. The final report is still a working Markdown document, pending the remaining evidence and submission formatting.
+
+The earlier workspace notes below are internal coordination material, not final submission text.
 
 ## 本阶段文件（2026-11-10）
 
 | 文件 | 用途 |
 | --- | --- |
-| [draft.md](draft.md) | 英文报告草稿：已有实现的方法、IIR 设计、合成验证；歌曲结果与听感标为待填 |
+| [draft.md](draft.md) | 英文报告草稿：已加入Rain整曲方法与结果；人工音乐听感仍待填 |
 | [requirements_matrix.md](requirements_matrix.md) | 作业原条款、报告章节、现有证据和缺项 |
 | [music_experiment_plan.md](music_experiment_plan.md) | 正式音乐数据、图表、讨论和提交材料清单 |
-| [listening_log.csv](listening_log.csv) | 仅列字段的实际试听记录表，当前没有试听记录 |
+| [listening_log.csv](listening_log.csv) | 已有两条合成示例反馈；尚无Rain试听条目 |
 | [evidence_inventory.json](evidence_inventory.json) | 本轮依据的代码、配置、结果、图表与哈希快照 |
 | [verification.json](verification.json) | 本轮只读重算的flat差、极点、量化误差与实际导出峰值 |
 | [real_time_evidence.md](real_time_evidence.md) | 新交接的53项测试、合成实机输出与模拟后端Tk检查的证据边界 |

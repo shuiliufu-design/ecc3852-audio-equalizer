@@ -1,0 +1,63 @@
+{
+  "record_kind": "music_source_and_experiment_review",
+  "status": "analysis_completed_source_review_pending",
+  "selection_date_local": "2026-12-02",
+  "note": "Whole-song analysis and excerpt exports were completed using the supplied lossy MP3. Its acquisition and release provenance remain unverified.",
+  "song": {
+    "title": "找自己 (Rain)",
+    "artist_or_author": "陶喆 (David Tao)",
+    "version": "Studio recording from the album I'm OK",
+    "reference_url": "https://www.youtube.com/watch?v=xG0waEXWUKk",
+    "source_url_or_acquisition_method": "User-supplied MP3. Finder download metadata identifies 91mp3.top as the host. The distributor and release lineage are unverified.",
+    "acquisition_date_local": null
+  },
+  "source_file": {
+    "path": "audio/original/找自己 - 陶喆.mp3",
+    "sha256": "934fef1267b37501804419485697f84aaa6f7e5aa2439aff000aa0ee9c0e0b71",
+    "codec": "MPEG Layer III",
+    "bit_rate_kbps": 128,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "decoded_samples_per_channel": 13437564,
+    "duration_s": 304.70666666666665,
+    "source_confirmation_date_local": null,
+    "source_confirmation_evidence": "Embedded title, artist and album tags match the selection. The decoded frame count matches the previous Apple Music metadata. The preserved local copy matched the supplied MP3 byte for byte."
+  },
+  "source_file_check": {
+    "date_local": "2026-12-02",
+    "filename": "02 找自己.m4p",
+    "acquisition_method": "Apple Music offline download",
+    "format_reported_by_afinfo": "paac (protected AAC)",
+    "soundfile_error": "Format not recognised.",
+    "used_for_experiment": false
+  },
+  "experiment": {
+    "actual_start_sample": 0,
+    "actual_end_sample_exclusive": 13437564,
+    "segment_choice_rationale": "The full recording is retained for the song-wide peak, Welch PSD, STFT and equalizer measurements.",
+    "output_directory": "outputs/music/david_tao_rain/full_song",
+    "results_sha256": "723daabb0cfff4cfdca9f56de529ac2082d6f837c42bf6f71855997e0ed43ac0",
+    "config_used_sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+    "command": ".venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --output outputs/music/david_tao_rain/full_song"
+  },
+  "demo_excerpt": {
+    "actual_start_sample": 3660300,
+    "actual_end_sample_exclusive": 4851000,
+    "start_s": 83.0,
+    "end_s_exclusive": 110.0,
+    "segment_choice_rationale": "A compact first-chorus excerpt with measured power in all three bands and a similar repeated passage about 64 seconds later.",
+    "output_directory": "outputs/music/david_tao_rain/demo_excerpt",
+    "results_sha256": "fb686ffdff1dc147d14c997dd38e54709a60350fb0229d98fb2df865cf6ded8f",
+    "config_used_sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+    "command": ".venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --start 83 --duration 27 --output outputs/music/david_tao_rain/demo_excerpt"
+  },
+  "completion": {
+    "source_confirmed": false,
+    "music_analysis_completed": true,
+    "design_rationale_recorded": false,
+    "human_listening_recorded": false,
+    "gui_screenshot_reviewed": false,
+    "longer_music_playback_checked": false,
+    "report_updated": true
+  }
+}

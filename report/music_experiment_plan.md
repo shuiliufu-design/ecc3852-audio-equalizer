@@ -1,6 +1,8 @@
 # 正式音乐实验待补清单
 
-状态：2026-11-10，尚未选择正式音乐，以下是待执行计划，**不是已运行实验或听感**。主对话运行DSP实验，用户/小组选择歌曲并完成真实试听；报告对话据结果更新正文。项目初始参数可作为起点，最终采用值须有依据。
+已完成陶喆《找自己》（Rain）全曲分析及原曲 83–110 s 的副歌片段导出，见 `music_review_rain.json`。输入为用户提供的完整 MP3，标签显示《I’m OK》。发行来源及小组实际试听待核实，报告对话可依据保存的数据和图表撰写音乐结果。
+
+2026-12-03报告专项已将整曲数据和M1–M4图表写入英文`draft.md`，数值对照与快照见`rain_evidence_inventory.json`，变更和缺项见`RAIN_REPORT_HANDOFF.md`。本清单保留为后续材料准备依据；音乐人工试听、现场截图与较长播放证据仍待播放器专项，不重复编造或重跑既有整曲计算。
 
 ## 1. 输入与可复现记录
 
@@ -12,10 +14,11 @@
 | 软件/配置 | 固定依赖、配置快照、实际命令、输出目录；修改参数说明 | requirements-lock、config_used.json、实验日志 |
 | 听前完整性 | 原曲及导出音频可打开/无损坏的实际观察 | listening_log.csv；自动读写测试不能代替此记录 |
 
-待歌曲确定后可由主对话调整并运行（以下**示例命令未执行**）：
+主对话已执行以下整曲和演示片段命令。
 
 ```sh
-.venv/bin/python run.py process audio/original/your_song.wav --start 30 --duration 45 --output outputs/music/song01
+.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --output outputs/music/david_tao_rain/full_song
+.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --start 83 --duration 27 --output outputs/music/david_tao_rain/demo_excerpt
 ```
 
 每次参数或范围变化使用独立输出目录。默认200/1000/4000 Hz要求采样率>8000 Hz；不满足时由主对话明确更改并验证参数，不能静默重采样。本轮不自行创建假歌曲、下载音乐或填入假来源。
@@ -36,7 +39,7 @@
 | 共同导出增益 | export.common_gain_linear/db、peak_ceiling | 包括原对比副本在内采用一个相同衰减，不逐预设归一化 |
 | 实际导出峰值/越界样本 | presets.*.export.decoded_peak、raw_samples_at_or_above_full_scale | 实际WAV值用decoded_peak；新schema 2 CSV分别记录estimated_export_peak_fs和decoded_export_peak_fs。旧outputs/demo/schema 1的export_peak_fs为预计值，见INTEGRATION_REVIEW.md |
 
-`is_formal_music_experiment`当前由流水线固定写`false`。`process`成功只说明完成一次音频计算。选曲后复制`music_review_template.json`为该曲的独立来源/实验记录，由主对话据实际材料填写曲名、版本、取得方式、原文件SHA-256、实际范围、config/results哈希和来源确认日期；与试听、截图、长时验证的状态分开。当前没有生成正式审核结果的CLI开关，待真实歌曲确定时由主对话接入审核记录支持；报告不能手改历史JSON为true。
+`is_formal_music_experiment`当前由流水线固定写`false`。`process`成功只说明完成一次音频计算。已按 `music_review_template.json` 建立本曲的独立来源与实验记录 `music_review_rain.json`。主对话据实际材料填写取得方式、原文件SHA-256、实际范围、config/results哈希和来源确认日期，并记录试听、截图及长时播放验证。当前没有生成正式审核结果的CLI开关；报告以保存的实验结果和审核记录为依据。
 
 ## 3. 图表清单与图注
 

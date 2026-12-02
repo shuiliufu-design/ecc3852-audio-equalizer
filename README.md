@@ -1,6 +1,15 @@
 # ECC3852 Digital Signal Processing
 
-Audio analysis and a three-band IIR music equalizer implemented in Python. The project includes an offline analysis pipeline, a real-time player, and reproducible synthetic verification. A song has not yet been selected. The user has confirmed an audible difference in the revised synthetic comparison. Formal music experiments and listening observations, the updated GUI screenshot review, and the final report remain pending.
+Audio analysis and a three-band IIR music equalizer implemented in Python. The selected song is David Tao's **Rain (找自己)**. Whole-song numerical analysis, offline equalizer comparisons, and a 27-second real-device player rehearsal are saved. The English report remains a working draft; music listening observations, source-provenance review and final submission preparation remain pending. Reproducible synthetic verification is retained separately.
+
+## Rain results and demonstration
+
+- [Report draft](report/draft.md): whole-song measurements and equalizer comparisons, with portable figure links.
+- [Live demonstration guide](docs/RAIN_LIVE_DEMO.md): the 83–110 second excerpt, setup and short English presentation sequence.
+- [Player rehearsal handoff](PLAYER_RAIN_HANDOFF.md): actual-device and visible English GUI evidence; human music listening remains pending.
+- [Whole-song data](outputs/music/david_tao_rain/full_song/results.json) and [excerpt data](outputs/music/david_tao_rain/demo_excerpt/results.json): saved calculations and source/configuration identity.
+
+The repository includes selected non-audio evidence and screenshots. Original music and generated WAVs are excluded; teammates obtain the agreed source separately and regenerate audio locally using the demonstration guide. The report's numerical sections and the later player handoff are separate dated records; full report integration is still pending. Historical snapshots are explained in `outputs/github/rain_publish_2026-12-03/UPLOAD_NOTES.md`.
 
 ## Quick start
 
@@ -26,7 +35,7 @@ git clone https://github.com/shuiliufu-design/ecc3852-audio-equalizer.git
 cd ecc3852-audio-equalizer
 ```
 
-The verified environment uses Python 3.12.14, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and SoundFile 0.14.0. Exact offline dependency versions are recorded in `requirements-lock.txt`; `.venv/` is the project-local environment.
+The project uses Python 3.12; earlier synthetic runs used 3.12.14 and the saved music run used 3.12.16. NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and SoundFile 0.14.0 are recorded in `requirements-lock.txt`; each result records its actual environment. `.venv/` is project-local and is not shared through Git.
 
 On another Mac, install Python 3.12 or later, then run:
 
@@ -72,7 +81,7 @@ Use `--device ID` to select an output from the current device list. The output d
 
 Playback applies a fixed -18 dB gain by default. `--volume-db` accepts an explicit value from -60 to 0 dB. A final hard sample-peak guard clips to +/-0.95 FS and displays its activation count. Guard activation can cause distortion; reduce playback gain if it occurs. There is no per-block normalization. Approximately 10 ms volume ramps are applied at playback start, resume, pause, and the file ending. These playback controls do not alter offline exports.
 
-The saved device check used a -24 dB synthetic signal on the local speakers. The GUI control check used a simulated audio backend. The device check produces sound; the GUI control check does not. Run device checks in a local terminal if the execution sandbox cannot enumerate output devices. Saved evidence is under `outputs/player/`. Subsequent user feedback confirmed an audible synthetic comparison; formal music listening and screenshot review of the updated bypass interface remain pending. Full player design and historical evidence details are in `PLAYER_HANDOFF.md`.
+The historical device check under `outputs/player/` used a -24 dB synthetic signal. Its GUI control check used a simulated audio backend. The later music rehearsal under `outputs/player_music/rain_2026-12-03/` used actual MacBook Air output at -18 dB and captured the visible English GUI. It completed two full excerpt passes with zero underflows and zero protected samples. The user's music listening observations remain pending. See `PLAYER_HANDOFF.md` for historical design details and `PLAYER_RAIN_HANDOFF.md` for the music rehearsal. Run device checks in a local terminal if the sandbox cannot enumerate audio devices; device checks produce sound, while the fake-backend GUI check does not.
 
 ## Process a song
 
@@ -126,6 +135,6 @@ The latest suite passed all 55 tests, including filter gain and stability, chann
 
 The player has a short synthetic device-output record and Tk control checks. Initial user feedback found the original short chirp stimulus unsuitable for hearing the slider effect. After the new steady stimulus and bypass comparison were introduced, the user confirmed hearing a difference. Exact gain settings, timing, device and volume were not re-reported for that confirmation; it is a basic synthetic observation rather than a controlled listening study. A paced simulated stream independently measured Mid gains of +12 and -12 dB on a 1 kHz tone. Numerical evidence is saved under `outputs/audibility/`, and user observations are recorded in `report/listening_log.csv`.
 
-These checks do not establish music quality, long-duration music stability, or acoustic end-to-end latency. Saved PortAudio latency is a device-reported value. Formal song results and the final report must be completed from actual music evidence.
+These checks do not establish music quality, long-duration music stability, or acoustic end-to-end latency. Saved PortAudio latency is a device-reported value. Whole-song numerical results are saved; music listening, source review and final report integration still require their own evidence.
 
 Project coordination and current status are recorded in `AGENTS.md`, `PROJECT_PLAN.md`, `STATUS.md`, `HANDOFF.md`, and `PLAYER_HANDOFF.md`. The original assignment PDF is currently unavailable at its former location. A previously saved page rendering and source-status notes are preserved under `references/`; the recovered original must be checked before submission, including the actual deadline and Challenge grading arrangements.

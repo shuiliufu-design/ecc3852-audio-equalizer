@@ -1,6 +1,6 @@
 # Audio Equalizer for Music: Analysis and a Three-Band IIR Design
 
-**Working draft, 10 November 2026.** Methods and design describe the existing implementation. All numerical results in §§5 and 7 are **synthetic verification**, not a song experiment. Section 7 incorporates the player conversation's saved device and widget checks; no human listening study, GUI screenshot review or formal music result is claimed. `[TO FILL ...]` denotes missing evidence, never an estimated result. Group members: `[TO FILL — names, student IDs and actual contributions]`.
+**Working draft, updated 3 December 2026.** Sections 3 and 6 report whole-song measurements on the user-supplied 128 kbps MP3 of David Tao's “找自己 (Rain).” Release and acquisition provenance remain unverified. Section 5 retains separate synthetic implementation checks; §7 distinguishes historical synthetic player evidence from the planned music demonstration. Music listening observations, demonstration screenshots and longer music-playback checks await the player specialist's evidence. `[TO FILL ...]` denotes missing evidence, never an estimated result. Group members: `[TO FILL — names, student IDs and actual contributions]`.
 
 ## 1. Introduction and objectives
 
@@ -8,17 +8,30 @@ This project develops a Python workflow for analysing audio and adjusting its sp
 
 The three-control design follows the conventional tone-control structure discussed by Välimäki and Reiss [R5]. More recent work explores multi-shelf graphic equalization [R6] and real-time linear-phase octave equalization [R7]. These provide design context; the present implementation does not reproduce those systems or inherit their reported performance.
 
-`[TO FILL — selected song, reason for selection and the musical objective of the chosen settings.]`
+The selected song is “找自己 (Rain)” by 陶喆 (David Tao). The complete supplied recording is analysed to locate song-wide events and compare three controlled changes: bass +6 dB, mid −6 dB and treble +6 dB, each against a flat reference. This tests the response of the implemented controls on music without assuming that any setting improves perceived quality. A separate 27 s passage, 1:23–1:50 in the source, is reserved for the live demonstration; it does not replace the whole-song analysis.
 
 ## 2. Input and analysis methodology
 
 ### 2.1 Software and source preservation
 
-The saved synthetic run records Python 3.12.14, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2 and SoundFile 0.14.0 in `outputs/demo/results.json`. The lock file records the reproducible environment. These are the run's recorded versions; online documentation is cited separately with its access date.
+The saved music run records Python **3.12.16**, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2 and SoundFile 0.14.0 in `outputs/music/david_tao_rain/full_song/results.json`. The historical synthetic run used Python 3.12.14. The lock file records package versions; each result file records its own runtime. Online documentation is cited separately with its access date.
 
 Audio is decoded to a float64 array of shape samples × channels at its actual sample rate. The offline pipeline applies no resampling, waveform downmix, automatic loudness normalization or limiter. The original file is retained and its SHA-256 is checked before and after processing. A requested segment start is rounded down to a sample; duration is rounded to a sample count and limited by the file end. Metadata records the actual start and end-exclusive samples and times.
 
-All reported event times initially refer to the first sample of the selected segment. Original-file time is obtained by adding the saved `source.start_s`. Empty, complex or non-finite audio and invalid settings are rejected. Analysis requires at least two samples. Formal-song provenance, format, source duration and actual segment range remain `[TO FILL — music manifest and results.source]`.
+All reported event times initially refer to the first sample of the selected segment. Original-file time is obtained by adding the saved `source.start_s`. For the whole-song run this offset is zero, so the event times in §3 are also source-file times. Empty, complex or non-finite audio and invalid settings are rejected. Analysis requires at least two samples.
+
+| Input property | Whole-song experiment |
+| --- | --- |
+| Song / performer | “找自己 (Rain)” / 陶喆 (David Tao) |
+| File | `audio/original/找自己 - 陶喆.mp3` |
+| Encoding | MPEG Layer III (MP3), 128 kbps, lossy |
+| Decoded sample rate / channels | 44,100 Hz / 2 |
+| Samples per channel | 13,437,564 |
+| Analysis range | [0, 13,437,564) samples; [0, 304.706667) s |
+| Source identity | SHA-256 `934fef1267b37501804419485697f84aaa6f7e5aa2439aff000aa0ee9c0e0b71` |
+| Review state | Computation completed; release/acquisition provenance pending |
+
+The input is the user-supplied MP3, not the protected Apple Music AAC file considered earlier. Embedded tags identify the title, artist and *I'm OK* album, but tags and matching duration do not authenticate a release or distributor. The selection record [music_review_rain.json](music_review_rain.json) preserves this distinction; its external reference URL is not established as the source of the analysed bytes. These measurements describe this particular decoded MP3, not an independently verified lossless master. `[TO FILL — confirmed release/distributor and acquisition details.]`
 
 ### 2.2 Sample amplitude and time-domain measures
 
@@ -48,16 +61,18 @@ For each channel, windowed DFT power is normalized by \(F_s\sum_n w[n]^2\), with
 
 Averaging powers avoids cancellation of opposite-phase stereo waveforms. It produces an aggregate spectrum, not a channel-specific event location. PSD units are FS²/Hz; logarithmic figures use \(10\log_{10}(\overline{S}/(1\,\mathrm{FS}^2/\mathrm{Hz}))\).
 
-| Parameter | Existing synthetic run |
-| --- | ---: |
-| Sample rate | 44,100 Hz |
-| Hann window | 1,323 samples = 30 ms |
-| Hop / actual overlap | 331 samples / 74.9811% |
-| FFT length / bin spacing | 2,048 / 21.533203125 Hz |
-| Frame spacing | 7.505668934 ms |
-| Complete frames | 1,595 |
+| Parameter | Whole-song MP3 run | Historical synthetic run |
+| --- | ---: | ---: |
+| Sample rate | 44,100 Hz | 44,100 Hz |
+| Hann window | 1,323 samples = 30 ms | Same |
+| Hop / actual overlap | 331 samples / 74.9811% | Same |
+| FFT length / bin spacing | 2,048 / 21.533203125 Hz | Same |
+| Frame spacing | 7.505668934 ms | Same |
+| Complete frames | 40,593 | 1,595 |
 
-A 30 ms window is an initial compromise between time localization and spectral detail. The 7.51 ms frame spacing is not event-time accuracy. Zero padding gives a denser frequency grid without improving the resolving power of the 30 ms observation. `[TO FILL — justify the window against the selected music and, if useful, compare another window length.]`
+A 30 ms window retains short-time variation across the five-minute recording while resolving broad spectral regions for the three controls. It is an engineering compromise, not a music-specific optimum established by a window-length comparison. The 7.51 ms frame spacing is not event-time accuracy. Zero padding gives a denser frequency grid without improving the resolving power of the 30 ms observation.
+
+All 40,593 frames are used for the numerical event estimates. For the long-track spectrogram only, the drawing routine groups them into 1,200 displayed time intervals and retains the maximum PSD at each frequency within each interval. A displayed column spans approximately 0.254 s and may combine peaks occurring at different frame times. It is a peak-preserving overview, not a time average or a single-frame spectrum; exact event timestamps come from the saved full-resolution results. The waveform is also drawn using sampled display points, while its peak marker comes from the full sample search.
 
 ### 2.4 Two distinct frequency/time descriptors
 
@@ -66,7 +81,7 @@ Because the assignment's maximum-frequency/energy wording is ambiguous, two oper
 1. **Strongest time-frequency PSD bin:** \((k_*,m_*)=\arg\max_{k,m}\overline{S}[k,m]\). Report its frequency, window-center time and PSD. This is not integrated total energy.
 2. **Highest significant frequency bin:** find the highest \(k\) for which at least one frame satisfies \(\overline{S}[k,m]\geq S_{\max}10^{T/10}\), with initial threshold \(T=-40\) dB. At that frequency, report the time of the maximum PSD frame, not its first threshold crossing.
 
-The threshold is relative to **each analysed signal's own** global spectrogram peak. Noise, leakage, window choice and EQ-induced changes of that peak can alter the estimate. It is neither a guaranteed physical bandwidth nor simply \(F_s/2\). Silence returns null spectral events rather than invented frequencies. `[TO FILL — song estimates and threshold sensitivity.]`
+The threshold is relative to **each analysed signal's own** global spectrogram peak. Noise, leakage, window choice and EQ-induced changes of that peak can alter the estimate. It is neither a guaranteed physical bandwidth nor simply \(F_s/2\). Silence returns null spectral events rather than invented frequencies. The song result in §3 uses the saved −40 dB threshold; a comparison across alternative thresholds has not been performed for this report.
 
 ### 2.5 Recording-wide PSD and band power proportions
 
@@ -74,17 +89,52 @@ Welch PSD [R4] uses Hann segments of \(\min(N,8192)\) samples, half-segment over
 
 The low/mid/high analysis intervals are [0,200), [200,4000) and [4000,\(F_s/2\)] Hz. Each reported proportion is the sum of Welch PSD bins in an interval divided by the sum over all bins. The constant bin width cancels in this ratio. These are relative power proportions, not absolute acoustic energies or ideal filterbank outputs. A proportion may increase merely because another band is attenuated.
 
-## 3. Original music analysis — pending
+## 3. Whole-song analysis: “找自己 (Rain)”
 
-`[TO FILL — music provenance and source hash; maximum absolute and signed peaks; per-channel RMS/DC; waveforms and Welch PSD; spectrogram and parameters; strongest PSD bin; highest significant frequency and threshold; interpretation supported by the selected music.]`
+### 3.1 Sample peak and signal level
 
-Both segment and original-file timestamps must be given where event locations are discussed. Do not identify an instrument or voice solely from a synthetic frequency or an unlabeled PSD peak. The planned evidence is listed in `music_experiment_plan.md`.
+The maximum absolute amplitude of the decoded full recording is **1.204724908 FS**, with signed sample value **+1.204724908 FS**, at zero-based sample **11,543,739**, **channel 2**, time **261.762789 s** (4:21.763). It is also the largest signed sample. The location is relative to the start of the original MP3, not the 83–110 s demonstration excerpt.
+
+The aggregate RMS is **0.265629470 FS**; channel 1 and channel 2 RMS values are **0.266231362** and **0.265026211 FS**, respectively. Their DC means are approximately −6.0043×10⁻⁶ and −7.9818×10⁻⁶ FS. These describe digital level, without calibration to sound pressure or perceptual loudness.
+
+The decoded float signal exceeds the nominal ±1 FS reference. Floating-point processing preserves these samples; this observation alone does not establish clipping in the source master, corruption or audible distortion. It makes explicit headroom management necessary before PCM export (§6.3).
+
+![Figure M1: Whole-song waveform and Welch PSD for David Tao's Rain.](figures/rain_full_song/01_original_analysis.png)
+
+**Figure M1.** Full 304.706667 s of the supplied 128 kbps MP3. The upper panel shows both channels and marks the sample peak found using all samples. The lower panel shows Welch PSD averaged across channel powers, in dB re 1 FS²/Hz, before common export attenuation. Display sampling of the waveform does not change the numerical peak search. The source-review wording in the original figure is retained because release provenance remains pending.
+
+### 3.2 Strongest time-frequency point and highest significant frequency
+
+| Descriptor | Saved whole-song result |
+| --- | --- |
+| Strongest channel-mean STFT PSD bin | **86.132813 Hz at 39.614898 s** |
+| PSD at the strongest bin | 0.006655981913 FS²/Hz |
+| Highest significant frequency at −40 dB | **16,559.033203 Hz (16.559 kHz) at 199.095351 s** |
+| PSD at that highest-frequency event | 8.886869504×10⁻⁷ FS²/Hz |
+| Global PSD threshold used | 6.655981913×10⁻⁷ FS²/Hz |
+| Nyquist limit | 22,050 Hz |
+
+The highest significant frequency is the highest FFT bin that passes the relative threshold in any complete window. Its reported time, 199.095351 s (3:19.095), is the center of the strongest window **at that frequency**, not its first occurrence. Both spectral event estimates use the arithmetic mean of per-channel powers and therefore have no single-channel attribution.
+
+The two descriptors answer different questions: a strong low-frequency event does not set the upper significant frequency. In particular, **16.559 kHz is a threshold-dependent estimate for this decoded MP3**, not the recording's exact physical bandwidth, an authenticated master cutoff, or a consequence established solely from its 128 kbps encoding. Finite-window leakage, coding and noise can affect the estimate. The six-decimal tabulation preserves the saved grid values; it does not imply frequency resolution finer than the 21.533203 Hz FFT spacing or exact event localization within a 30 ms window.
+
+### 3.3 Recording-wide spectral balance
+
+The recording-wide Welch PSD has its largest bin at **69.982910 Hz**. This differs from the strongest STFT bin because Welch averages over time and uses 8,192-sample segments with a different frequency grid.
+
+| Welch analysis interval | Share of total PSD-bin power |
+| --- | ---: |
+| Low: [0, 200) Hz | **50.84%** |
+| Mid: [200, 4,000) Hz | **45.16%** |
+| High: [4,000, 22,050] Hz | **4.00%** |
+
+Low- and mid-band contributions dominate this recording-wide statistic. These figures support a comparison of a low shelf, a mid peaking cut and a high shelf on the selected input; they do not establish an instrument identity or a preferred sound. Figure M4 provides the common-scale time-frequency overview, while §6 quantifies the resulting changes.
 
 ## 4. Equalizer design and implementation
 
 ### 4.1 Topology and initial parameters
 
-Three second-order sections are cascaded: low shelf → peaking mid band → high shelf. The design uses the RBJ biquad equations documented in the W3C *Audio EQ Cookbook* [R1]. The tone-control discussion in [R5, §6.1] provides context for this simple structure; final music-specific parameters still require justification.
+Three second-order sections are cascaded: low shelf → peaking mid band → high shelf. The design uses the RBJ biquad equations documented in the W3C *Audio EQ Cookbook* [R1]. The tone-control discussion in [R5, §6.1] provides context for this simple structure. The song experiment retains the initial frequencies and Q to compare one control at a time on a fixed design. Its substantial measured low/mid power and smaller high-band share (§3.3) make the three contrasts informative, but no tuning experiment has established these parameters as optimal for this song.
 
 | Control | Structure | Frequency interpretation | Initial value | Gain range |
 | --- | --- | --- | ---: | ---: |
@@ -193,33 +243,86 @@ All comparisons use common export gain **1.0 (0 dB)** for this run. None of the 
 
 The tests cover known-signal amplitude/time/channel location, independent FFT comparison, PSD normalization, opposite-phase channel power, threshold behaviour, silence and invalid inputs. Equalizer checks cover exact zero-gain identity, coefficient control independence, no channel crosstalk, steady-tone gain agreement, state reset and exact fixed-setting block/offline agreement. Stability tests cover the default frequencies/Q at 44.1 and 48 kHz for the −12/0/+12 dB gain combinations, not every possible frequency/Q combination. Pipeline checks cover source preservation, crop metadata, PCM24 quantization, config rejection and a loud synthetic case requiring common attenuation.
 
-These baseline tests validate implemented numerical behaviour. They do not establish musical quality, all time-varying filter transitions, real device performance or end-to-end latency. The subsequently handed-over player tests and limited device checks are described separately in §7. No human listening results are available.
+These baseline tests validate implemented numerical behaviour. They do not establish musical quality, all time-varying filter transitions, real device performance or end-to-end latency. The subsequent player tests and limited device checks are described separately in §7. The saved music-stage log, `outputs/music/david_tao_rain/validation.log`, records **55 tests passed in 1.447 s**; this report update reviewed that saved log without rerunning the suite. Earlier 29- and 53-test logs remain historical evidence. User feedback on synthetic comparisons exists in `listening_log.csv`; it is not a listening assessment of Rain.
 
-## 6. Formal music results and listening — pending
+## 6. Whole-song equalizer comparisons
 
-| Result category | Status / required evidence |
-| --- | --- |
-| Original song and selected range | `[TO FILL — manifest and actual sample range]` |
-| Input analysis and event locations | `[TO FILL — music results.json and figures M1/M4]` |
-| Preset design and comparisons | `[TO FILL — settings, SOS, raw metrics, figures M2/M3/M4]` |
-| Export headroom and output files | `[TO FILL — common gain, decoded peaks and output hashes]` |
-| Actual listening observations | `[TO FILL — dates, listeners, devices, playback settings and observations]` |
+### 6.1 Settings and measured digital levels
 
-The pipeline currently marks every run `is_formal_music_experiment=false`; a successful `process` run alone establishes computation, not reviewed music provenance or completion of this assignment. The main conversation will record the selected song, source hash, actual segment, configuration/result hashes and source-review state using `music_review_template.json`. Music-source confirmation, analysis, listening, GUI screenshots and long-run playback are separate states. The current generator has no switch to produce a formally reviewed music run; support for that step will be added with the actual song, rather than by manually changing historical JSON. No placeholder in this section should be replaced without corresponding music evidence.
+The complete decoded MP3 was passed through four settings with the same frequencies and analysis configuration: flat (0/0/0 dB), bass boost (+6/0/0 dB), mid cut (0/−6/0 dB) and treble boost (0/0/+6 dB). Figure M2 shows the theoretical responses calculated from the saved design; Figures M3–M4 show the audio measurements. Digital measurements are not acoustic or subjective quality ratings.
 
-## 7. Real-time Challenge — synthetic device and widget verification
+![Figure M2: Theoretical three-band IIR magnitude responses used for the whole-song comparison.](figures/rain_full_song/02_equalizer_responses.png)
+
+**Figure M2.** Total magnitude responses at 44.1 kHz for the four saved settings: 200 Hz low shelf, 1 kHz peaking section (Q=1) and 4 kHz high shelf. Each non-flat preset activates one section, so its plotted response is also that active section's isolated response. This is a theoretical filter response, not a measured change in the song's global RMS.
+
+| Setting (bass / mid / treble dB) | Raw absolute peak (FS) | Raw RMS (FS) | RMS change vs flat (dB) | Decoded WAV peak (FS) |
+| --- | ---: | ---: | ---: | ---: |
+| Flat: 0 / 0 / 0 | 1.204725 | 0.265629 | 0.000 | 0.620842814 |
+| Bass boost: +6 / 0 / 0 | 1.843443 | 0.410455 | +3.780 | 0.950000048 |
+| Mid cut: 0 / −6 / 0 | 1.087361 | 0.240375 | −0.868 | 0.560360551 |
+| Treble boost: 0 / 0 / +6 | 1.601195 | 0.279600 | +0.445 | 0.825159788 |
+
+Raw values precede shared export attenuation. The original and flat results agree at the displayed precision; their exported WAV files are byte-identical. RMS changes are calculated from the unrounded saved values as \(20\log_{10}(\mathrm{RMS}_{\mathrm{preset}}/\mathrm{RMS}_{\mathrm{flat}})\); they describe broadband digital level rather than gain at a control frequency or perceived loudness. The original comparison WAV has the same decoded peak as flat, 0.620842814 FS.
+
+The bass-boost absolute peak occurs at **137.111497 s in channel 1**, with signed value −1.843443 FS. The mid-cut peak remains at **261.762789 s in channel 2**, and the treble-boost peak occurs at **236.366077 s in channel 1**. Causal phase and waveform changes can therefore alter the time and channel of the maximum sample; a raw peak is not a substitute for frequency-response analysis.
+
+### 6.2 Spectral comparisons
+
+![Figure M3: Whole-song Welch PSD before and after the three equalizer presets.](figures/rain_full_song/03_psd_comparison.png)
+
+**Figure M3.** Channel-mean Welch PSD for the entire supplied MP3, before common export attenuation. The original and the three adjusted outputs share frequency and PSD axes; flat is omitted as an overlapping reference curve. The low shelf raises the low-frequency PSD, the peaking cut reduces the region around 1 kHz, and the high shelf raises the upper-frequency PSD. The common display floor does not measure the noise floor.
+
+| Setting | Low share (%) | Mid share (%) | High share (%) |
+| --- | ---: | ---: | ---: |
+| Original / flat | 50.84 | 45.16 | 4.00 |
+| Bass boost | 75.93 | 22.39 | 1.67 |
+| Mid cut | 61.11 | 34.18 | 4.71 |
+| Treble boost | 45.89 | 42.31 | 11.80 |
+
+The intervals are the same as in §3.3. Bass boost increases broadband RMS by 3.780 dB and the low-band share to 75.93%. Mid cut reduces broadband RMS by 0.868 dB and the mid-band share to 34.18%. Treble boost increases RMS by only 0.445 dB while raising the high-band share to 11.80%, consistent with the smaller initial contribution of this region. Shares are relative: the higher low/high proportions after mid cut do not demonstrate amplification of those bands.
+
+All four settings retain the strongest STFT bin at 86.132813 Hz and 39.614898 s. The threshold-based upper-frequency descriptor changes as follows:
+
+| Setting | Highest significant frequency (Hz) | Window-center time (s) |
+| --- | ---: | ---: |
+| Original / flat | 16,559.033203 | 199.095351 |
+| Bass boost | 16,494.433594 | 103.112857 |
+| Mid cut | 16,559.033203 | 199.095351 |
+| Treble boost | 16,645.166016 | 140.100794 |
+
+Each −40 dB threshold is referenced to that output's own global spectrogram peak. These changes should therefore not be interpreted as created spectral content, removed signal components or a changed source bandwidth.
+
+### 6.3 Headroom and export
+
+The bass-boost raw peak, 1.843443173 FS, sets the largest level across this comparison. The shared export gain is **0.5153399972914989**, or **−5.758122983 dB**. It is applied to the original reference and every preset; no individual output is normalized separately. The saved figures and raw analyses precede this gain. All five full-song WAVs contain 13,437,564 frames at 44.1 kHz, stereo, PCM24.
+
+Before this attenuation, the flat, bass, mid and treble arrays contain 1,125, 738,063, 85 and 33,230 channel-samples with absolute value at least 1 FS, respectively. These counts are **not exported clipping counts**: the floating-point filter preserves headroom, and PCM export follows the explicit common attenuation. The largest decoded export peak is 0.950000047684 FS for bass boost, approximately 4.77×10⁻⁸ FS above the target 0.95 because of PCM24 quantization. The difference is below one quantization step (2⁻²³ FS) and the decoded peak remains below 1 FS. This is a sample-peak check, not a true-peak measurement or a guarantee about audible distortion.
+
+### 6.4 Time-frequency overview
+
+![Figure M4: Common-scale, peak-preserving whole-song spectrogram comparisons.](figures/rain_full_song/04_spectrogram_comparison.png)
+
+**Figure M4.** Whole-song STFT PSD for original, flat, bass boost, mid cut and treble boost, with shared axes and one common color scale in dB re 1 FS²/Hz. Analysis uses all 40,593 complete 30 ms Hann windows (hop 331 samples, FFT 2,048); the rendered overview retains the maximum PSD per frequency in each of 1,200 displayed time intervals. A column is not a single instant or a time-average spectrum. Event frequencies and times in §3 come from the unaggregated numerical results, not visual readout of this overview. All panels precede export attenuation.
+
+### 6.5 Provenance and listening status
+
+The saved music result remains `signal_kind=user_audio` and `is_formal_music_experiment=false`; the separate review record says `analysis_completed_source_review_pending`. The measurements above are completed music calculations on the selected file. This wording does not turn the unverified release/acquisition source into an authenticated release, and the raw result flag is not manually changed.
+
+`[TO FILL — player-specialist evidence for Rain: actual listening dates, listeners, device and playback volume, slider/bypass settings, time range, observed changes and any artefacts; demonstration screenshots; longer music-playback checks.]` Existing synthetic feedback is not transferred to this song. No claims of clearer vocals, improved quality, preferred balance or audible transition behaviour are made from the numerical results alone.
+
+## 7. Real-time Challenge: prior checks and planned music demonstration
 
 ### 7.1 Player design
 
 During report preparation, the player conversation completed `PLAYER_HANDOFF.md` and saved its evidence separately under `outputs/player/`. The report subsequently reviewed that handoff, relevant player/GUI implementation and the saved logs; it did not rerun playback.
 
-One worker loads the file, owns DSP/transport state and writes C-contiguous float32 blocks through blocking `sounddevice.OutputStream.write()`. There is no Python audio callback. Blocks normally contain 512 frames, with a shorter final block allowed. The Tk interface provides loading, play/pause/stop, three independent gain sliders and reset; updates are submitted about every 40 ms in 0.5 dB steps. Pause preserves filter state; stop aborts the stream and resets position/state.
+One worker loads the file, owns DSP/transport state and writes C-contiguous float32 blocks through blocking `sounddevice.OutputStream.write()`. There is no Python audio callback. Blocks normally contain 512 frames, with a shorter final block allowed. The Tk interface provides loading, play/pause/stop, three independent gain sliders, reset and an EQ bypass comparison; updates are submitted about every 40 ms in 0.5 dB steps. Bypass selects flat processing while retaining the slider values for restoration. Pause preserves filter state; stop aborts the stream and resets position/state.
 
 For a new setting, a second core processor is warmed with available input history: at least 250 ms when available, extended using pole-decay estimates up to a 2 s cap. Both processors then run on the same input during a 30 ms sample-counted linear crossfade. Further changes are coalesced to the latest target after the active fade. Finite warm-up is not exact infinite-history equivalence or a strict transient-error guarantee.
 
 Playback uses a fixed gain, default −18 dB; the device check used −24 dB. Transport operations apply approximately 10 ms amplitude ramps, and the final safety stage hard-clips samples to ±0.95 FS while counting affected channel-samples. This can distort when triggered; it is separate from the offline common-attenuation export policy. The implementation does not normalize individual blocks.
 
-### 7.2 Saved verification and scope
+### 7.2 Historical synthetic device verification and scope
 
 | Evidence | Recorded outcome |
 | --- | --- |
@@ -233,17 +336,23 @@ Playback uses a fixed gain, default −18 dB; the device check used −24 dB. Tr
 
 For \(B=512\) at 44.1 kHz, \(B/F_s=11.609977\) ms is the block duration. It is neither acoustic end-to-end latency nor a hard real-time guarantee. The device latency above is host-reported, not microphone-measured. Successful scripted device output and separate simulated-backend widget checks do not constitute a human evaluation of GUI/speaker interaction or audibility of transitions.
 
-### 7.3 Remaining real-time evidence
+### 7.3 Rain demonstration range and evidence still required
 
-`[TO FILL — formal music playback, actual human listening, visible GUI screenshot review, longer sessions and any additional devices/platforms tested.]` The evidence details and JSON field locations are in `report/real_time_evidence.md`. [R7] concerns a different linear-phase IFIR system; its performance or listening outcomes are not transferred here. The assignment calls this functionality “Challenge” without specifying optional status, bonus marks or a scoring allocation.
+The selected music passage is **1:23–1:50**, that is **[83.0, 110.0) s**, lasting **27 s**. The source sample interval is **[3,660,300, 4,851,000)** at 44.1 kHz. Its separate outputs are in `outputs/music/david_tao_rain/demo_excerpt/`; this report's quantitative tables and Figures M1–M4 instead refer to the **full 304.706667 s recording**. The excerpt's first sample is 83 s into the source, so add 83 s to any excerpt-relative timestamp. Each run computes its own shared attenuation; the whole-song gain must not be substituted for the excerpt's gain.
+
+The passage is designated for live EQ/bypass comparison, not presented as an already completed demonstration. `[TO FILL — player-specialist handoff for the 27 s Rain passage: playback device, gain settings, exact comparisons, actual listening observations, screenshots and any errors or overload; longer music-playback checks if performed.]` The old synthetic device latency and zero-underflow record do not establish performance on this passage or on the later bypass interface. Historical synthetic evidence is described in `real_time_evidence.md`; no song observation is inferred from it.
+
+[R7] concerns a different linear-phase IFIR system; its performance or listening outcomes are not transferred here. The assignment calls this functionality “Challenge” without specifying optional status, bonus marks or a scoring allocation.
 
 ## 8. Discussion and provisional conclusion
 
-The current evidence supports an inspectable causal three-band equalizer and a reproducible analysis/export path on synthetic inputs. Explicit identity sections, pole checks, preserved channel states and shared export attenuation make the numerical behaviour reviewable. Spectral aggregation, threshold definitions and timestamp origins are explicitly documented.
+The selected MP3 has a low/mid-dominated Welch power distribution: 50.84% below 200 Hz and 45.16% from 200 Hz to 4 kHz. On this input, the isolated +6 dB bass shelf produces the largest broadband RMS change (+3.780 dB) and raw peak (1.843443 FS). The −6 dB mid cut reduces broadband RMS by 0.868 dB, while the +6 dB high shelf raises it by 0.445 dB and increases the high-band share from 4.00% to 11.80%. These are measured digital effects of the controls, not evidence that one preset sounds better.
 
-The principal remaining limitations are the absence of a selected song, music-specific parameter justification, actual listening observations, GUI screenshot review and longer real-time sessions. The available device evidence is a short, low-volume synthetic check on one device. Shelf/peak overlap, initial-state transients, non-linear phase, window resolution and relative thresholds must be considered in the final discussion. Recent multi-shelf designs [R6] suggest possible future extensions, but no optimized graphic-EQ matching is implemented here.
+The whole-song peak at 261.762789 s, strongest STFT bin at 86.132813 Hz/39.614898 s, and highest −40 dB significant bin at 16.559 kHz/199.095351 s demonstrate why sample peaks, short-time PSD maxima and upper-frequency estimates must be reported separately. Full-resolution analysis supports these event locations; the aggregated spectrogram is an overview. Common attenuation of −5.758123 dB retains relative preset levels while providing PCM export headroom; it is not perceptual loudness matching.
 
-`[TO FILL — conclusion based on the formal music results; explain which design objectives were met and which remain unsupported. Do not claim improved clarity, stronger vocals, listener preference or real-time stability without evidence.]`
+The remaining limitations are unverified release/acquisition provenance, lossy 128 kbps input, no comparative tuning of frequency/Q/window choices, and absent song-specific listening, demonstration screenshots and longer music-playback evidence. The measured upper frequency is conditional on the decoded file, window and relative threshold, rather than a universal bandwidth limit. The initial sample peak above 1 FS does not establish the cause or audibility of source distortion. Historical synthetic device evidence remains limited to that device and run; it is not evidence of the Rain demonstration's success.
+
+The numerical whole-song analysis and preset comparison are complete for the supplied file. Perceptual preference, a verified release identity and the music-based real-time demonstration remain open conclusions pending their respective evidence. Recent multi-shelf designs [R6] offer possible extensions, but this project has not implemented optimized graphic-EQ matching.
 
 ## References
 
@@ -259,6 +368,15 @@ Stable project keys are used during drafting; the final required citation style 
 
 ## Appendix: reproducibility and submission — pending completion
 
-Current evidence: source modules under `src/ecc3852/`, tests under `tests/`, `config.json`, `requirements-lock.txt`, saved demo outputs and validation log. Evidence identities are frozen in `report/evidence_inventory.json`; a later change requires reviewing affected prose and regenerating relevant results.
+The whole-song evidence consists of `outputs/music/david_tao_rain/full_song/results.json`, `summary.csv`, `config_used.json`, four original English figures and five WAVs. The reviewed source/result/configuration hashes, figure mapping, display limitations and derived RMS ratios are saved in [rain_evidence_inventory.json](rain_evidence_inventory.json). Figures M1–M4 are unchanged copies under `report/figures/rain_full_song/`. The earlier `evidence_inventory.json` and `verification.json` remain historical synthetic snapshots; they have not been overwritten to represent this music run.
 
-`[TO FILL — final code/version snapshot, actual music commands, final validation log, group contribution statement, original song, equalized audio, final figures/report and course-specific submission/signature confirmation.]`
+The main conversation's recorded commands were:
+
+```sh
+.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --output outputs/music/david_tao_rain/full_song
+.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --start 83 --duration 27 --output outputs/music/david_tao_rain/demo_excerpt
+```
+
+This report update read the saved measurements, cross-checked CSV against JSON/configuration, reviewed all four figures, and checked source/result/configuration identities. Independent read-only checks of the WAV files confirmed the saved decoded peaks and lengths. It did not rerun whole-song DSP, the test suite, an audio device or a listening session. The saved music-stage test result is 55 passed; it must not be described as 55 songs or device trials.
+
+`[TO FILL — confirmed release/acquisition source, group members and actual contributions, player-specialist music listening/screenshots, final code/version snapshot and report layout, recovered assignment PDF, actual course deadline/Challenge arrangements and submission/signature confirmation.]`

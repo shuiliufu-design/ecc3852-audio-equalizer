@@ -1,0 +1,16 @@
+full_song/comparison_original.wav: 13437564 frames, peak 0.620842814 FS
+full_song/flat.wav: 13437564 frames, peak 0.620842814 FS
+full_song/bass_boost.wav: 13437564 frames, peak 0.950000048 FS
+full_song/mid_cut.wav: 13437564 frames, peak 0.560360551 FS
+full_song/treble_boost.wav: 13437564 frames, peak 0.825159788 FS
+full_song/results.json: 723daabb0cfff4cfdca9f56de529ac2082d6f837c42bf6f71855997e0ed43ac0
+full_song/config_used.json: ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5
+demo_excerpt/comparison_original.wav: 1190700 frames, peak 0.617332697 FS
+demo_excerpt/flat.wav: 1190700 frames, peak 0.617332697 FS
+demo_excerpt/bass_boost.wav: 1190700 frames, peak 0.950000048 FS
+demo_excerpt/mid_cut.wav: 1190700 frames, peak 0.561393023 FS
+demo_excerpt/treble_boost.wav: 1190700 frames, peak 0.796074033 FS
+demo_excerpt/results.json: fb686ffdff1dc147d14c997dd38e54709a60350fb0229d98fb2df865cf6ded8f
+demo_excerpt/config_used.json: ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5
+Original MP3 SHA-256: 934fef1267b37501804419485697f84aaa6f7e5aa2439aff000aa0ee9c0e0b71
+Verified both sets of figures and all 10 PCM WAV files.

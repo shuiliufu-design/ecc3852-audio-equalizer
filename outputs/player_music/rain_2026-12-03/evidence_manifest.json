@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-12-03T00:32:30.291526+08:00",
+  "scope": "Actual music excerpt output, native English GUI evidence and live-demo instructions",
+  "authoritative_device_record": "device_check.json",
+  "human_music_listening": "pending_user_feedback",
+  "files": [
+    {
+      "path": "outputs/player_music/rain_2026-12-03/replay_ended.png",
+      "bytes": 88775,
+      "sha256": "707488ce8675f8a413cf6d56a87600f11ec3e9de0d85a5e91c2ee5c1a1c7dec5"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/mid_live.png",
+      "bytes": 85111,
+      "sha256": "ec44dac27c78fd2d6fefe3034b2ba392d71de6eec284139d2272c6d6f02c6f61"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/mid_cut_live.png",
+      "bytes": 85554,
+      "sha256": "64d5980cb553f19796901bb932d2cede1f6e1a22cdf7c3d9bafb9d0a97757bc6"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/loaded_english_ui.png",
+      "bytes": 208918,
+      "sha256": "c723677a4ca36d0f76e6c36a14e07c0c96e097a4dd7856627667f83882e654b2"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/stopped_reset_ui.png",
+      "bytes": 84516,
+      "sha256": "5d9df80bb79e4655d0c2bc53b85bed3064b506708364c8715aa81eddea2147a4"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/bass_live.png",
+      "bytes": 86133,
+      "sha256": "8dacae503e8f9221163f75e173038968799688cdcca6c5ca563106eec00e2fca"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/bypass_restored_live.png",
+      "bytes": 84574,
+      "sha256": "7cf4ed71163cf1be78adc58f4d24dc3f098eaf6f2136a43c4bc1f475774e48c1"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/first_playback_ended.png",
+      "bytes": 89673,
+      "sha256": "33c8410d60023d5ceb3db51e69ec85af5e6f5bbe7a43b6da805dfb4e6b980460"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/treble_live.png",
+      "bytes": 86107,
+      "sha256": "ae58623d9a683be642dd76a4ec9dc35ae9a316fcb3d8f9280350294c36371064"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/bypass_live.png",
+      "bytes": 85683,
+      "sha256": "7a34444f3b78656c00e21d9df97894f1694b5f121d086b8802d4e6751dec89e7"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/device_check.json",
+      "bytes": 36714,
+      "sha256": "0cd8bf062d213181ee942ec68ccea329d2284669a900b1ed15b84a456cde46cd"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/device_check_initial.json",
+      "bytes": 34844,
+      "sha256": "7912e079e05d1f603f770689be21c8995e2b3a1d1c05edf905c66a3934c91d64"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/ui_observations.json",
+      "bytes": 1441,
+      "sha256": "ca5497fac0f92140ce268ece0170f13c42d2df4cbf912444be04e3c916d4b771"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/validation.log",
+      "bytes": 8518,
+      "sha256": "8aaad7c170c0a23b04ee0718eb3abe78577c12c1abeffd6b06d672a17ba8bdcc"
+    },
+    {
+      "path": "outputs/player_music/rain_2026-12-03/input_code_hashes.json",
+      "bytes": 826,
+      "sha256": "c6a11aa7e3ac86e52628b47ccbcbd51125c38abba90a64c5e733d66a347f53bb"
+    },
+    {
+      "path": "scripts/check_music_playback.py",
+      "bytes": 8637,
+      "sha256": "8563a68e8b6d6926e13418e29a9e64e498a48cb35301be7d6bdedfba80b22ea7"
+    },
+    {
+      "path": "docs/RAIN_LIVE_DEMO.md",
+      "bytes": 3568,
+      "sha256": "118a70fe366e7378859d8574658ecf2b103e010e9d0180e14f62970d67bda7b9"
+    },
+    {
+      "path": "PLAYER_RAIN_HANDOFF.md",
+      "bytes": 9946,
+      "sha256": "90055caa837c48219f41923547b5156331ee130b2b25d9f269b6232090d6630e"
+    },
+    {
+      "path": "play.py",
+      "bytes": 1742,
+      "sha256": "6742a03c87622044b027c6e1a08d7aa90b6c32f5123510471a2a70b8b61f3478"
+    },
+    {
+      "path": "src/ecc3852/player.py",
+      "bytes": 15905,
+      "sha256": "ec21a75336ea8bb5f98221f33aea57a7dc6a7aed4acfd1a0532e0c4cd1b5fdec"
+    },
+    {
+      "path": "src/ecc3852/gui.py",
+      "bytes": 10704,
+      "sha256": "03c93ffadcdd77790a7c5b6d5a745cf0bcd1548a2658ee70e13475f45b0e0686"
+    },
+    {
+      "path": "src/ecc3852/equalizer.py",
+      "bytes": 8012,
+      "sha256": "43855ea0f5236d32335ef6711203d8a317f84dec3730877ddaeb35984e0b901c"
+    },
+    {
+      "path": "config.json",
+      "bytes": 703,
+      "sha256": "5f76be3fe73a61430b041b1e96e13a8bb34dc9c0416393902f4c0b47c9789cc7"
+    },
+    {
+      "path": "outputs/music/david_tao_rain/demo_excerpt/comparison_original.wav",
+      "bytes": 7144244,
+      "sha256": "09db6b2d981255d588f14d8a255cfed309040f7a890cebbe9e7a8f7e5f46c9be"
+    },
+    {
+      "path": "outputs/music/david_tao_rain/demo_excerpt/results.json",
+      "bytes": 18095,
+      "sha256": "fb686ffdff1dc147d14c997dd38e54709a60350fb0229d98fb2df865cf6ded8f"
+    }
+  ]
+}
