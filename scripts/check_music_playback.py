@@ -89,8 +89,10 @@ def main(argv=None):
     try:
         audio, fs, metadata = load_audio(source)
         duration = len(audio) / fs
-        if duration < 24:
-            raise ValueError("This rehearsal sequence requires at least 24 seconds")
+        # The last scheduled pause is at 17 seconds; retain room to resume
+        # and reach EOF. This includes the 22-second Runaway Baby excerpt.
+        if duration < 20:
+            raise ValueError("This rehearsal sequence requires at least 20 seconds")
         report.update(input_sha256=sha256(source), input_metadata=metadata,
                       input_duration_s=duration, input_peak_fs=float(abs(audio).max()),
                       settings=asdict(settings), configuration_sha256=sha256(ROOT / "config.json"))

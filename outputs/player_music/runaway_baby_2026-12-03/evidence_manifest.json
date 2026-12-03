@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-03T12:50:43.646381+08:00",
+  "scope": "Runaway Baby excerpt 29–51 s; actual output, separate CUA English GUI session, and personal demo instructions",
+  "human_music_listening": "pending_user_feedback",
+  "actual_device_check": "device_check.json",
+  "files": [
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/bypass_live.png",
+      "sha256": "f1f6529facec7499d995b99f2ce03717ddd71760df942838e26d184c3fd9c182",
+      "bytes": 217883
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/bypass_restored_live.png",
+      "sha256": "28e1d83b5bb714c92757514544382cfad338b5c5fc55b67b6d75d8f4d2e6b162",
+      "bytes": 218084
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/loaded_english_ui.png",
+      "sha256": "304f07d0497fad59655af91b8b8bce0592429859abf486820783c258a9ec8f5c",
+      "bytes": 208811
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/replay_ended.png",
+      "sha256": "113cb3c81ab13c9ef4c10226035dcb22a9d7682689e0785b0d98543340e44ec1",
+      "bytes": 225206
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/device_check.json",
+      "sha256": "1fb26ab536de7ec17cd7ed2bdf9d5973c2727b16569098cf7fad09acccd34362",
+      "bytes": 35347
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/ui_observations.json",
+      "sha256": "c72593f412bc026695141237bc0cc0204b5cebc532589081e87b910776d8c7e1",
+      "bytes": 1578
+    },
+    {
+      "path": "outputs/player_music/runaway_baby_2026-12-03/validation.log",
+      "sha256": "1afea2de977139013fc6566a222965974eb664b11990a4c777ca3d34b4e33816",
+      "bytes": 8518
+    },
+    {
+      "path": "scripts/check_music_playback.py",
+      "sha256": "e39d37aaaf81dc1148a7bf3b6e5c67ff4719978392bdfb7ec1351a8aa723e915",
+      "bytes": 8787
+    },
+    {
+      "path": "docs/RUNAWAY_BABY_LIVE_DEMO.md",
+      "sha256": "72a91d8cd14b32b3f14976855498e46aeaee40adfd11ed053fc641da774ba09c",
+      "bytes": 3672
+    },
+    {
+      "path": "PLAYER_RUNAWAY_BABY_HANDOFF.md",
+      "sha256": "c995c8ea5e4dded7f18edb296747f29f56cbcb3f4b896bfda0dbc88eca7c229f",
+      "bytes": 6846
+    },
+    {
+      "path": "play.py",
+      "sha256": "6742a03c87622044b027c6e1a08d7aa90b6c32f5123510471a2a70b8b61f3478",
+      "bytes": 1742
+    },
+    {
+      "path": "src/ecc3852/player.py",
+      "sha256": "ec21a75336ea8bb5f98221f33aea57a7dc6a7aed4acfd1a0532e0c4cd1b5fdec",
+      "bytes": 15905
+    },
+    {
+      "path": "src/ecc3852/gui.py",
+      "sha256": "03c93ffadcdd77790a7c5b6d5a745cf0bcd1548a2658ee70e13475f45b0e0686",
+      "bytes": 10704
+    },
+    {
+      "path": "src/ecc3852/equalizer.py",
+      "sha256": "43855ea0f5236d32335ef6711203d8a317f84dec3730877ddaeb35984e0b901c",
+      "bytes": 8012
+    },
+    {
+      "path": "config.json",
+      "sha256": "5f76be3fe73a61430b041b1e96e13a8bb34dc9c0416393902f4c0b47c9789cc7",
+      "bytes": 703
+    },
+    {
+      "path": "outputs/music/bruno_mars_runaway_baby/demo_excerpt/results.json",
+      "sha256": "dfae9071406415fe16fbb18407ad6179991996d26b48ea35f3557aac3e83a34b",
+      "bytes": 18126
+    },
+    {
+      "path": "outputs/music/bruno_mars_runaway_baby/demo_excerpt/config_used.json",
+      "sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+      "bytes": 817
+    }
+  ],
+  "local_audio_input": {
+    "path": "outputs/music/bruno_mars_runaway_baby/demo_excerpt/comparison_original.wav",
+    "sha256": "7151253208f0d7e546459a5c2531e2593d8ddd8ff48cf6acf366dedd72920ade"
+  },
+  "publication": {
+    "description": "Shared records use repository-relative paths and four selected screenshots.",
+    "original_capture_sha256": {
+      "outputs/player_music/runaway_baby_2026-12-03/device_check.json": "7589986c5817d7cb6f914f768d13ce4c9cdb0af2a59d772d28513031b7e48d1f",
+      "outputs/player_music/runaway_baby_2026-12-03/ui_observations.json": "99332c21f8bb7b863e0600abc3c2df18786f3f9f6d9a504e0ac547da5de5458f"
+    }
+  }
+}

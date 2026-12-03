@@ -1,8 +1,8 @@
 # 正式音乐实验待补清单
 
-已完成陶喆《找自己》（Rain）全曲分析及原曲 83–110 s 的副歌片段导出，见 `music_review_rain.json`。输入为用户提供的完整 MP3，标签显示《I’m OK》。发行来源及小组实际试听待核实，报告对话可依据保存的数据和图表撰写音乐结果。
+已完成 Bruno Mars《Runaway Baby》全曲分析及原曲 29–51 s 的 22 秒副歌片段导出，见 `music_review_runaway_baby.json`。输入为用户提供的完整 128 kbps MP3。发行来源及小组实际试听待核实。
 
-2026-12-03报告专项已将整曲数据和M1–M4图表写入英文`draft.md`，数值对照与快照见`rain_evidence_inventory.json`，变更和缺项见`RAIN_REPORT_HANDOFF.md`。本清单保留为后续材料准备依据；音乐人工试听、现场截图与较长播放证据仍待播放器专项，不重复编造或重跑既有整曲计算。
+英文 `draft.md` 已使用《Runaway Baby》的整曲数值和图表。播放器专项完成了 22 秒片段的实机与英文界面验证，个人试听、课堂设备和长时播放待确认。
 
 ## 1. 输入与可复现记录
 
@@ -14,11 +14,11 @@
 | 软件/配置 | 固定依赖、配置快照、实际命令、输出目录；修改参数说明 | requirements-lock、config_used.json、实验日志 |
 | 听前完整性 | 原曲及导出音频可打开/无损坏的实际观察 | listening_log.csv；自动读写测试不能代替此记录 |
 
-主对话已执行以下整曲和演示片段命令。
+以下命令复现实验。已有结果时可使用不同输出目录。
 
 ```sh
-.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --output outputs/music/david_tao_rain/full_song
-.venv/bin/python run.py process 'audio/original/找自己 - 陶喆.mp3' --start 83 --duration 27 --output outputs/music/david_tao_rain/demo_excerpt
+.venv/bin/python run.py process 'audio/original/Runaway Baby - Bruno Mars.mp3' --output outputs/music/bruno_mars_runaway_baby/full_song
+.venv/bin/python run.py process 'audio/original/Runaway Baby - Bruno Mars.mp3' --start 29 --duration 22 --output outputs/music/bruno_mars_runaway_baby/demo_excerpt
 ```
 
 每次参数或范围变化使用独立输出目录。默认200/1000/4000 Hz要求采样率>8000 Hz；不满足时由主对话明确更改并验证参数，不能静默重采样。本轮不自行创建假歌曲、下载音乐或填入假来源。
@@ -39,7 +39,7 @@
 | 共同导出增益 | export.common_gain_linear/db、peak_ceiling | 包括原对比副本在内采用一个相同衰减，不逐预设归一化 |
 | 实际导出峰值/越界样本 | presets.*.export.decoded_peak、raw_samples_at_or_above_full_scale | 实际WAV值用decoded_peak；新schema 2 CSV分别记录estimated_export_peak_fs和decoded_export_peak_fs。旧outputs/demo/schema 1的export_peak_fs为预计值，见INTEGRATION_REVIEW.md |
 
-`is_formal_music_experiment`当前由流水线固定写`false`。`process`成功只说明完成一次音频计算。已按 `music_review_template.json` 建立本曲的独立来源与实验记录 `music_review_rain.json`。主对话据实际材料填写取得方式、原文件SHA-256、实际范围、config/results哈希和来源确认日期，并记录试听、截图及长时播放验证。当前没有生成正式审核结果的CLI开关；报告以保存的实验结果和审核记录为依据。
+`is_formal_music_experiment`当前由流水线固定写`false`。曲目审核及完成情况以 `music_review_runaway_baby.json` 为准。记录包含原文件 SHA-256、实际范围与配置和结果哈希，发行来源、试听、截图和长时播放按实际证据补填。
 
 ## 3. 图表清单与图注
 
@@ -68,7 +68,7 @@
 
 ## 6. 提交前核对
 
-- [ ] 恢复老师原PDF并核对要求；确认实际截止安排、Challenge说明及Log Penerimaan。
+- [ ] 确认实际截止安排、Challenge 评分与 Log Penerimaan。
 - [ ] 原始完整歌曲、来源说明、实际范围与SHA-256齐全。
 - [ ] 正式音乐结果JSON、配置、图表、EQ输出和复现命令齐全。
 - [ ] 草稿中所有`[TO FILL ...]`均有证据后替换，未实现功能如实写状态。

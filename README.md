@@ -1,15 +1,14 @@
 # ECC3852 Digital Signal Processing
 
-Audio analysis and a three-band IIR music equalizer implemented in Python. The selected song is David Tao's **Rain (找自己)**. Whole-song numerical analysis, offline equalizer comparisons, and a 27-second real-device player rehearsal are saved. The English report remains a working draft; music listening observations, source-provenance review and final submission preparation remain pending. Reproducible synthetic verification is retained separately.
+Audio analysis and a three-band IIR music equalizer implemented in Python. The selected song is Bruno Mars's **Runaway Baby**. The project includes whole-song analysis, offline equalizer comparisons and real-device playback checks for a 22-second excerpt. The English report is a working draft, with source review and human listening observations pending.
 
-## Rain results and demonstration
+## Runaway Baby results and demonstration
 
-- [Report draft](report/draft.md): whole-song measurements and equalizer comparisons, with portable figure links.
-- [Live demonstration guide](docs/RAIN_LIVE_DEMO.md): the 83–110 second excerpt, setup and short English presentation sequence.
-- [Player rehearsal handoff](PLAYER_RAIN_HANDOFF.md): actual-device and visible English GUI evidence; human music listening remains pending.
-- [Whole-song data](outputs/music/david_tao_rain/full_song/results.json) and [excerpt data](outputs/music/david_tao_rain/demo_excerpt/results.json): saved calculations and source/configuration identity.
+- [Experiment record](report/music_review_runaway_baby.json) contains the audio identity, exact ranges and run commands.
+- The [English report draft](report/draft.md) presents the [whole-song data](outputs/music/bruno_mars_runaway_baby/full_song/results.json), figures and measured equalizer effects.
+- The [English demonstration guide](docs/RUNAWAY_BABY_LIVE_DEMO.md) explains how to generate and play the **0:29–0:51** excerpt. The [player verification](PLAYER_RUNAWAY_BABY_HANDOFF.md) records the two real-device passes and English UI checks.
 
-The repository includes selected non-audio evidence and screenshots. Original music and generated WAVs are excluded; teammates obtain the agreed source separately and regenerate audio locally using the demonstration guide. The report's numerical sections and the later player handoff are separate dated records; full report integration is still pending. Historical snapshots are explained in `outputs/github/rain_publish_2026-12-03/UPLOAD_NOTES.md`.
+Teammates obtain the agreed MP3 separately and regenerate the WAVs locally using the commands in the experiment record.
 
 ## Quick start
 
@@ -81,7 +80,7 @@ Use `--device ID` to select an output from the current device list. The output d
 
 Playback applies a fixed -18 dB gain by default. `--volume-db` accepts an explicit value from -60 to 0 dB. A final hard sample-peak guard clips to +/-0.95 FS and displays its activation count. Guard activation can cause distortion; reduce playback gain if it occurs. There is no per-block normalization. Approximately 10 ms volume ramps are applied at playback start, resume, pause, and the file ending. These playback controls do not alter offline exports.
 
-The historical device check under `outputs/player/` used a -24 dB synthetic signal. Its GUI control check used a simulated audio backend. The later music rehearsal under `outputs/player_music/rain_2026-12-03/` used actual MacBook Air output at -18 dB and captured the visible English GUI. It completed two full excerpt passes with zero underflows and zero protected samples. The user's music listening observations remain pending. See `PLAYER_HANDOFF.md` for historical design details and `PLAYER_RAIN_HANDOFF.md` for the music rehearsal. Run device checks in a local terminal if the sandbox cannot enumerate audio devices; device checks produce sound, while the fake-backend GUI check does not.
+The historical device check under `outputs/player/` used a synthetic signal. The [Runaway Baby rehearsal](PLAYER_RUNAWAY_BABY_HANDOFF.md) used MacBook Air output at -18 dB and completed two 22-second passes with zero underflows and zero peak-protected samples. The [saved screenshots](outputs/player_music/runaway_baby_2026-12-03/) show the English interface and live controls. Run device checks in a local terminal if the sandbox cannot enumerate audio devices.
 
 ## Process a song
 
