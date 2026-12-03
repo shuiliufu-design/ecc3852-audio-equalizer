@@ -1,0 +1,33 @@
+{
+  "date_local": "2026-12-03",
+  "song": "Runaway Baby",
+  "artist": "Bruno Mars",
+  "input_file": "outputs/music/bruno_mars_runaway_baby/demo_excerpt/comparison_original.wav",
+  "source_range_s": [
+    29,
+    51
+  ],
+  "duration_s": 22,
+  "application": "Existing play.py / PlayerWindow through temporary local macOS app wrapper",
+  "interaction": "CUA native Open dialog and keyboard navigation; Tk internal controls lack accessible AX elements",
+  "observations": [
+    "Native Open audio dialog selected the exact Runaway Baby comparison WAV",
+    "44100 Hz / 2 channels and 00:00 / 00:22 were visible",
+    "First GUI pass reached 00:22 and displayed ended state",
+    "Play / Resume after EOF restarted and reached 00:22 again",
+    "Bass +12 dB was visible while playing at approximately 00:14",
+    "Mid -12 dB was visible independently while playing at approximately 00:12",
+    "Treble -12 dB was visible independently during the replay; later +12 dB was used for Bypass comparison",
+    "Bypass checked while playing preserved Treble +12 dB; unchecked while playing retained that setting",
+    "Reset and Stop returned all gains and playback position to zero",
+    "Visible output: MacBook Air speakers, playback gain -18 dB, underflows 0, protection not triggered"
+  ],
+  "human_music_listening": "pending_user_feedback",
+  "screenshot_review": "Actual English layout inspected; controls and status readable without clipping",
+  "screenshot_files": [
+    "loaded_english_ui.png",
+    "bypass_live.png",
+    "bypass_restored_live.png",
+    "replay_ended.png"
+  ]
+}

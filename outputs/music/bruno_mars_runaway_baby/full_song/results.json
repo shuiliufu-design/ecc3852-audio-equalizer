@@ -1,0 +1,583 @@
+{
+  "schema_version": 2,
+  "signal_kind": "user_audio",
+  "is_formal_music_experiment": false,
+  "note": "User audio run; music source and report suitability still require review.",
+  "created_utc": "2026-12-03T04:34:29.165362+00:00",
+  "source": {
+    "path": "audio/original/Runaway Baby - Bruno Mars.mp3",
+    "sha256": "c697b024666324263c4812e6dae03f99f6a5cb1f83b6d79888ce2e683efa6274",
+    "format": "MP3",
+    "subtype": "MPEG_LAYER_III",
+    "original_samples": 6543118,
+    "original_duration_s": 148.37002267573695,
+    "start_sample": 0,
+    "start_s": 0.0,
+    "end_sample_exclusive": 6543118,
+    "end_s_exclusive": 148.37002267573695,
+    "sample_rate_hz": 44100,
+    "channels": 2
+  },
+  "analysis_time_origin": "selected segment start; add source.start_s for original-file time",
+  "original_analysis": {
+    "sample_rate_hz": 44100.0,
+    "channels": 2,
+    "samples": 6543118,
+    "duration_s": 148.37002267573695,
+    "absolute_peak": {
+      "amplitude": 1.1547973155975342,
+      "signed_value": 1.1547973155975342,
+      "sample_index": 3841517,
+      "time_s": 87.10922902494332,
+      "channel": 1
+    },
+    "signed_maximum": {
+      "amplitude": 1.1547973155975342,
+      "signed_value": 1.1547973155975342,
+      "sample_index": 3841517,
+      "time_s": 87.10922902494332,
+      "channel": 1
+    },
+    "rms": 0.30840553245339314,
+    "rms_per_channel": [
+      0.31301004065369886,
+      0.30373122879584186
+    ],
+    "dc_per_channel": [
+      -8.291190837339997e-05,
+      -0.000109795147013724
+    ],
+    "strongest_time_frequency_bin": {
+      "frequency_hz": 818.26171875,
+      "time_s": 25.24904761904762,
+      "psd": 0.005651543001465328
+    },
+    "highest_significant_frequency": {
+      "frequency_hz": 16472.900390625,
+      "time_s": 47.41328798185941,
+      "threshold_db_relative_to_peak": -40.0,
+      "psd": 6.850938822016401e-07
+    },
+    "dominant_frequency_hz": 69.98291015625,
+    "band_power_fraction": {
+      "low": 0.37642806291693204,
+      "mid": 0.5894817131876116,
+      "high": 0.03409022389545659
+    },
+    "band_edges_hz": [
+      200.0,
+      4000.0
+    ],
+    "nyquist_hz": 22050.0,
+    "spectral_settings": {
+      "window": "periodic Hann",
+      "window_samples": 1323,
+      "window_ms": 30.0,
+      "requested_window_ms": 30.0,
+      "hop_samples": 331,
+      "overlap_fraction_actual": 0.7498110355253212,
+      "nfft": 2048,
+      "frequency_bin_width_hz": 21.533203125,
+      "frame_step_s": 0.007505668934240363,
+      "frame_count": 19764,
+      "welch_window_samples": 8192,
+      "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+      "time_reference": "seconds from first input sample; centers of fully contained windows",
+      "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+      "significance_threshold_db": -40.0,
+      "psd_units": "sample_amplitude_squared_per_hz",
+      "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+    }
+  },
+  "presets": {
+    "flat": {
+      "settings": {
+        "bass_db": 0.0,
+        "mid_db": 0.0,
+        "treble_db": 0.0,
+        "bass_hz": 200.0,
+        "mid_hz": 1000.0,
+        "treble_hz": 4000.0,
+        "mid_q": 1.0
+      },
+      "sos": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_analysis": {
+        "sample_rate_hz": 44100.0,
+        "channels": 2,
+        "samples": 6543118,
+        "duration_s": 148.37002267573695,
+        "absolute_peak": {
+          "amplitude": 1.1547973155975342,
+          "signed_value": 1.1547973155975342,
+          "sample_index": 3841517,
+          "time_s": 87.10922902494332,
+          "channel": 1
+        },
+        "signed_maximum": {
+          "amplitude": 1.1547973155975342,
+          "signed_value": 1.1547973155975342,
+          "sample_index": 3841517,
+          "time_s": 87.10922902494332,
+          "channel": 1
+        },
+        "rms": 0.30840553245339314,
+        "rms_per_channel": [
+          0.31301004065358345,
+          0.3037312287957296
+        ],
+        "dc_per_channel": [
+          -8.291190837339997e-05,
+          -0.000109795147013724
+        ],
+        "strongest_time_frequency_bin": {
+          "frequency_hz": 818.26171875,
+          "time_s": 25.24904761904762,
+          "psd": 0.005651543001465328
+        },
+        "highest_significant_frequency": {
+          "frequency_hz": 16472.900390625,
+          "time_s": 47.41328798185941,
+          "threshold_db_relative_to_peak": -40.0,
+          "psd": 6.850938822016401e-07
+        },
+        "dominant_frequency_hz": 69.98291015625,
+        "band_power_fraction": {
+          "low": 0.37642806291693204,
+          "mid": 0.5894817131876116,
+          "high": 0.03409022389545659
+        },
+        "band_edges_hz": [
+          200.0,
+          4000.0
+        ],
+        "nyquist_hz": 22050.0,
+        "spectral_settings": {
+          "window": "periodic Hann",
+          "window_samples": 1323,
+          "window_ms": 30.0,
+          "requested_window_ms": 30.0,
+          "hop_samples": 331,
+          "overlap_fraction_actual": 0.7498110355253212,
+          "nfft": 2048,
+          "frequency_bin_width_hz": 21.533203125,
+          "frame_step_s": 0.007505668934240363,
+          "frame_count": 19764,
+          "welch_window_samples": 8192,
+          "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+          "time_reference": "seconds from first input sample; centers of fully contained windows",
+          "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+          "significance_threshold_db": -40.0,
+          "psd_units": "sample_amplitude_squared_per_hz",
+          "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+        }
+      },
+      "export": {
+        "file": "flat.wav",
+        "sha256": "840a566e63e381d71bd2772cf3471e833117607120b751ceb4849fdc407f850f",
+        "sample_rate_hz": 44100,
+        "samples": 6543118,
+        "channels": 2,
+        "decoded_peak": 0.5822153091430664,
+        "raw_samples_at_or_above_full_scale": 2239,
+        "common_gain_linear": 0.5041710808763096
+      }
+    },
+    "bass_boost": {
+      "settings": {
+        "bass_db": 6.0,
+        "mid_db": 0.0,
+        "treble_db": 0.0,
+        "bass_hz": 200.0,
+        "mid_hz": 1000.0,
+        "treble_hz": 4000.0,
+        "mid_q": 1.0
+      },
+      "sos": [
+        [
+          1.007017439791199,
+          -1.9658144542115286,
+          0.9599248308465048,
+          1.0,
+          -1.966095738827279,
+          0.9666609860219529
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_analysis": {
+        "sample_rate_hz": 44100.0,
+        "channels": 2,
+        "samples": 6543118,
+        "duration_s": 148.37002267573695,
+        "absolute_peak": {
+          "amplitude": 1.8842810229194153,
+          "signed_value": 1.8842810229194153,
+          "sample_index": 1945673,
+          "time_s": 44.119569160997735,
+          "channel": 1
+        },
+        "signed_maximum": {
+          "amplitude": 1.8842810229194153,
+          "signed_value": 1.8842810229194153,
+          "sample_index": 1945673,
+          "time_s": 44.119569160997735,
+          "channel": 1
+        },
+        "rms": 0.4348036071406542,
+        "rms_per_channel": [
+          0.4430954508141293,
+          0.42635053070551243
+        ],
+        "dc_per_channel": [
+          -0.00016543682777602373,
+          -0.00021907274533877473
+        ],
+        "strongest_time_frequency_bin": {
+          "frequency_hz": 107.666015625,
+          "time_s": 55.099092970521546,
+          "psd": 0.017341964003747795
+        },
+        "highest_significant_frequency": {
+          "frequency_hz": 14211.9140625,
+          "time_s": 25.031383219954648,
+          "threshold_db_relative_to_peak": -40.0,
+          "psd": 2.167026422743485e-06
+        },
+        "dominant_frequency_hz": 69.98291015625,
+        "band_power_fraction": {
+          "low": 0.6436613416159486,
+          "mid": 0.33921430774857764,
+          "high": 0.017124350635473632
+        },
+        "band_edges_hz": [
+          200.0,
+          4000.0
+        ],
+        "nyquist_hz": 22050.0,
+        "spectral_settings": {
+          "window": "periodic Hann",
+          "window_samples": 1323,
+          "window_ms": 30.0,
+          "requested_window_ms": 30.0,
+          "hop_samples": 331,
+          "overlap_fraction_actual": 0.7498110355253212,
+          "nfft": 2048,
+          "frequency_bin_width_hz": 21.533203125,
+          "frame_step_s": 0.007505668934240363,
+          "frame_count": 19764,
+          "welch_window_samples": 8192,
+          "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+          "time_reference": "seconds from first input sample; centers of fully contained windows",
+          "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+          "significance_threshold_db": -40.0,
+          "psd_units": "sample_amplitude_squared_per_hz",
+          "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+        }
+      },
+      "export": {
+        "file": "bass_boost.wav",
+        "sha256": "35396b836d924fd5c1b37e93e32dd5b3bf3c60c40b06477560316ef5ddb092db",
+        "sample_rate_hz": 44100,
+        "samples": 6543118,
+        "channels": 2,
+        "decoded_peak": 0.9499999284744263,
+        "raw_samples_at_or_above_full_scale": 403859,
+        "common_gain_linear": 0.5041710808763096
+      }
+    },
+    "mid_cut": {
+      "settings": {
+        "bass_db": 0.0,
+        "mid_db": -6.0,
+        "treble_db": 0.0,
+        "bass_hz": 200.0,
+        "mid_hz": 1000.0,
+        "treble_hz": 4000.0,
+        "mid_q": 1.0
+      },
+      "sos": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9545354514389318,
+          -1.7992909761222717,
+          0.863173510215447,
+          1.0,
+          -1.7992909761222717,
+          0.8177089616543789
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "raw_analysis": {
+        "sample_rate_hz": 44100.0,
+        "channels": 2,
+        "samples": 6543118,
+        "duration_s": 148.37002267573695,
+        "absolute_peak": {
+          "amplitude": 1.1026907135781177,
+          "signed_value": 1.1026907135781177,
+          "sample_index": 2075213,
+          "time_s": 47.056984126984126,
+          "channel": 1
+        },
+        "signed_maximum": {
+          "amplitude": 1.1026907135781177,
+          "signed_value": 1.1026907135781177,
+          "sample_index": 2075213,
+          "time_s": 47.056984126984126,
+          "channel": 1
+        },
+        "rms": 0.26593143824100296,
+        "rms_per_channel": [
+          0.2700934149277417,
+          0.26170328026703743
+        ],
+        "dc_per_channel": [
+          -8.291237065730213e-05,
+          -0.00010979589144731237
+        ],
+        "strongest_time_frequency_bin": {
+          "frequency_hz": 107.666015625,
+          "time_s": 55.099092970521546,
+          "psd": 0.004872854316807975
+        },
+        "highest_significant_frequency": {
+          "frequency_hz": 16472.900390625,
+          "time_s": 47.41328798185941,
+          "threshold_db_relative_to_peak": -40.0,
+          "psd": 6.841285879406156e-07
+        },
+        "dominant_frequency_hz": 69.98291015625,
+        "band_power_fraction": {
+          "low": 0.49585030280662407,
+          "mid": 0.46030438336846924,
+          "high": 0.04384531382490658
+        },
+        "band_edges_hz": [
+          200.0,
+          4000.0
+        ],
+        "nyquist_hz": 22050.0,
+        "spectral_settings": {
+          "window": "periodic Hann",
+          "window_samples": 1323,
+          "window_ms": 30.0,
+          "requested_window_ms": 30.0,
+          "hop_samples": 331,
+          "overlap_fraction_actual": 0.7498110355253212,
+          "nfft": 2048,
+          "frequency_bin_width_hz": 21.533203125,
+          "frame_step_s": 0.007505668934240363,
+          "frame_count": 19764,
+          "welch_window_samples": 8192,
+          "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+          "time_reference": "seconds from first input sample; centers of fully contained windows",
+          "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+          "significance_threshold_db": -40.0,
+          "psd_units": "sample_amplitude_squared_per_hz",
+          "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+        }
+      },
+      "export": {
+        "file": "mid_cut.wav",
+        "sha256": "61f044e64791a0800befdf72996c2aeabbc43832c96aca64f6e7ec8f7113e654",
+        "sample_rate_hz": 44100,
+        "samples": 6543118,
+        "channels": 2,
+        "decoded_peak": 0.5559446811676025,
+        "raw_samples_at_or_above_full_scale": 135,
+        "common_gain_linear": 0.5041710808763096
+      }
+    },
+    "treble_boost": {
+      "settings": {
+        "bass_db": 0.0,
+        "mid_db": 0.0,
+        "treble_db": 6.0,
+        "bass_hz": 200.0,
+        "mid_hz": 1000.0,
+        "treble_hz": 4000.0,
+        "mid_q": 1.0
+      },
+      "sos": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.7426953753133634,
+          -2.3229106738504917,
+          0.8806750146670683,
+          1.0,
+          -1.0892766034972206,
+          0.3897363196271611
+        ]
+      ],
+      "raw_analysis": {
+        "sample_rate_hz": 44100.0,
+        "channels": 2,
+        "samples": 6543118,
+        "duration_s": 148.37002267573695,
+        "absolute_peak": {
+          "amplitude": 1.579067070235164,
+          "signed_value": -1.579067070235164,
+          "sample_index": 1412636,
+          "time_s": 32.03256235827664,
+          "channel": 1
+        },
+        "signed_maximum": {
+          "amplitude": 1.5055076991675487,
+          "signed_value": 1.5055076991675487,
+          "sample_index": 1090561,
+          "time_s": 24.729274376417234,
+          "channel": 2
+        },
+        "rms": 0.32170124280578594,
+        "rms_per_channel": [
+          0.3261718764614075,
+          0.3171675996239509
+        ],
+        "dc_per_channel": [
+          -8.291187000086572e-05,
+          -0.00010979496273665122
+        ],
+        "strongest_time_frequency_bin": {
+          "frequency_hz": 818.26171875,
+          "time_s": 25.24904761904762,
+          "psd": 0.005663519071789259
+        },
+        "highest_significant_frequency": {
+          "frequency_hz": 16494.43359375,
+          "time_s": 47.41328798185941,
+          "threshold_db_relative_to_peak": -40.0,
+          "psd": 1.5918403361996066e-06
+        },
+        "dominant_frequency_hz": 69.98291015625,
+        "band_power_fraction": {
+          "low": 0.34594123523730286,
+          "mid": 0.5583159340590856,
+          "high": 0.09574283070361132
+        },
+        "band_edges_hz": [
+          200.0,
+          4000.0
+        ],
+        "nyquist_hz": 22050.0,
+        "spectral_settings": {
+          "window": "periodic Hann",
+          "window_samples": 1323,
+          "window_ms": 30.0,
+          "requested_window_ms": 30.0,
+          "hop_samples": 331,
+          "overlap_fraction_actual": 0.7498110355253212,
+          "nfft": 2048,
+          "frequency_bin_width_hz": 21.533203125,
+          "frame_step_s": 0.007505668934240363,
+          "frame_count": 19764,
+          "welch_window_samples": 8192,
+          "channel_aggregation": "arithmetic mean of per-channel powers; no waveform downmix",
+          "time_reference": "seconds from first input sample; centers of fully contained windows",
+          "threshold_definition": "PSD >= global spectrogram peak * 10**(threshold_dB/10); sensitive to noise and leakage",
+          "significance_threshold_db": -40.0,
+          "psd_units": "sample_amplitude_squared_per_hz",
+          "frequency_resolution_note": "FFT bin spacing is not window resolving power; zero padding interpolates the spectrum"
+        }
+      },
+      "export": {
+        "file": "treble_boost.wav",
+        "sha256": "675695ea2c2d196f92234cab7f849b540a572aa538b1aa245a39c4b433bfa6ec",
+        "sample_rate_hz": 44100,
+        "samples": 6543118,
+        "channels": 2,
+        "decoded_peak": 0.7961200475692749,
+        "raw_samples_at_or_above_full_scale": 29217,
+        "common_gain_linear": 0.5041710808763096
+      }
+    }
+  },
+  "export": {
+    "policy": "one_shared_attenuation_for_input_and_all_presets_never_boost",
+    "common_gain_linear": 0.5041710808763096,
+    "common_gain_db": -5.948441379301564,
+    "subtype": "PCM_24",
+    "peak_ceiling": 0.95,
+    "original_comparison_file": "comparison_original.wav",
+    "original_comparison_decoded_peak": 0.5822153091430664,
+    "plot_and_raw_analysis_reference": "before common export attenuation"
+  },
+  "summary_columns": {
+    "estimated_export_peak_fs": "Raw sample peak times common export gain, before PCM quantization",
+    "decoded_export_peak_fs": "Measured absolute sample peak of the exported WAV after decoding"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "soundfile": "0.14.0"
+  }
+}

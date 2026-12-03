@@ -18,8 +18,25 @@ audio/demo/*.wav
 !audio/demo/synthetic_demo.wav
 audio/original/*
 !audio/original/.gitkeep
-outputs/music/
+# Share the selected song's numerical evidence.
+outputs/music/*
+!outputs/music/bruno_mars_runaway_baby/
+outputs/music/bruno_mars_runaway_baby/*
+!outputs/music/bruno_mars_runaway_baby/validation.log
+!outputs/music/bruno_mars_runaway_baby/full_song/
+!outputs/music/bruno_mars_runaway_baby/demo_excerpt/
+outputs/music/bruno_mars_runaway_baby/full_song/*
+outputs/music/bruno_mars_runaway_baby/demo_excerpt/*
+!outputs/music/bruno_mars_runaway_baby/*/results.json
+!outputs/music/bruno_mars_runaway_baby/*/summary.csv
+!outputs/music/bruno_mars_runaway_baby/*/config_used.json
+!outputs/music/bruno_mars_runaway_baby/*/README.md
 outputs/**/*.wav
+outputs/player_music/runaway_baby_2026-12-03/*.png
+!outputs/player_music/runaway_baby_2026-12-03/loaded_english_ui.png
+!outputs/player_music/runaway_baby_2026-12-03/bypass_live.png
+!outputs/player_music/runaway_baby_2026-12-03/bypass_restored_live.png
+!outputs/player_music/runaway_baby_2026-12-03/replay_ended.png
 outputs/integration/baseline_snapshot/
 outputs/github/*.jpg
 outputs/github/*.png

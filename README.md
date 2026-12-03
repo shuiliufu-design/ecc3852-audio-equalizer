@@ -1,6 +1,14 @@
 # ECC3852 Digital Signal Processing
 
-Audio analysis and a three-band IIR music equalizer implemented in Python. The project includes an offline analysis pipeline, a real-time player, and reproducible synthetic verification. A song has not yet been selected. The user has confirmed an audible difference in the revised synthetic comparison. Formal music experiments and listening observations, the updated GUI screenshot review, and the final report remain pending.
+Audio analysis and a three-band IIR music equalizer implemented in Python. The selected song is Bruno Mars's **Runaway Baby**. The project includes whole-song analysis, offline equalizer comparisons and real-device playback checks for a 22-second excerpt. The English report is a working draft, with source review and human listening observations pending.
+
+## Runaway Baby results and demonstration
+
+- [Experiment record](report/music_review_runaway_baby.json) contains the audio identity, exact ranges and run commands.
+- The [English report draft](report/draft.md) presents the [whole-song data](outputs/music/bruno_mars_runaway_baby/full_song/results.json), figures and measured equalizer effects.
+- The [English demonstration guide](docs/RUNAWAY_BABY_LIVE_DEMO.md) explains how to generate and play the **0:29–0:51** excerpt. The [player verification](PLAYER_RUNAWAY_BABY_HANDOFF.md) records the two real-device passes and English UI checks.
+
+Teammates obtain the agreed MP3 separately and regenerate the WAVs locally using the commands in the experiment record.
 
 ## Quick start
 
@@ -26,7 +34,7 @@ git clone https://github.com/shuiliufu-design/ecc3852-audio-equalizer.git
 cd ecc3852-audio-equalizer
 ```
 
-The verified environment uses Python 3.12.14, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and SoundFile 0.14.0. Exact offline dependency versions are recorded in `requirements-lock.txt`; `.venv/` is the project-local environment.
+The project uses Python 3.12; earlier synthetic runs used 3.12.14 and the saved music run used 3.12.16. NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and SoundFile 0.14.0 are recorded in `requirements-lock.txt`; each result records its actual environment. `.venv/` is project-local and is not shared through Git.
 
 On another Mac, install Python 3.12 or later, then run:
 
@@ -72,7 +80,7 @@ Use `--device ID` to select an output from the current device list. The output d
 
 Playback applies a fixed -18 dB gain by default. `--volume-db` accepts an explicit value from -60 to 0 dB. A final hard sample-peak guard clips to +/-0.95 FS and displays its activation count. Guard activation can cause distortion; reduce playback gain if it occurs. There is no per-block normalization. Approximately 10 ms volume ramps are applied at playback start, resume, pause, and the file ending. These playback controls do not alter offline exports.
 
-The saved device check used a -24 dB synthetic signal on the local speakers. The GUI control check used a simulated audio backend. The device check produces sound; the GUI control check does not. Run device checks in a local terminal if the execution sandbox cannot enumerate output devices. Saved evidence is under `outputs/player/`. Subsequent user feedback confirmed an audible synthetic comparison; formal music listening and screenshot review of the updated bypass interface remain pending. Full player design and historical evidence details are in `PLAYER_HANDOFF.md`.
+The historical device check under `outputs/player/` used a synthetic signal. The [Runaway Baby rehearsal](PLAYER_RUNAWAY_BABY_HANDOFF.md) used MacBook Air output at -18 dB and completed two 22-second passes with zero underflows and zero peak-protected samples. The [saved screenshots](outputs/player_music/runaway_baby_2026-12-03/) show the English interface and live controls. Run device checks in a local terminal if the sandbox cannot enumerate audio devices.
 
 ## Process a song
 
@@ -126,6 +134,6 @@ The latest suite passed all 55 tests, including filter gain and stability, chann
 
 The player has a short synthetic device-output record and Tk control checks. Initial user feedback found the original short chirp stimulus unsuitable for hearing the slider effect. After the new steady stimulus and bypass comparison were introduced, the user confirmed hearing a difference. Exact gain settings, timing, device and volume were not re-reported for that confirmation; it is a basic synthetic observation rather than a controlled listening study. A paced simulated stream independently measured Mid gains of +12 and -12 dB on a 1 kHz tone. Numerical evidence is saved under `outputs/audibility/`, and user observations are recorded in `report/listening_log.csv`.
 
-These checks do not establish music quality, long-duration music stability, or acoustic end-to-end latency. Saved PortAudio latency is a device-reported value. Formal song results and the final report must be completed from actual music evidence.
+These checks do not establish music quality, long-duration music stability, or acoustic end-to-end latency. Saved PortAudio latency is a device-reported value. Whole-song numerical results are saved; music listening, source review and final report integration still require their own evidence.
 
 Project coordination and current status are recorded in `AGENTS.md`, `PROJECT_PLAN.md`, `STATUS.md`, `HANDOFF.md`, and `PLAYER_HANDOFF.md`. The original assignment PDF is currently unavailable at its former location. A previously saved page rendering and source-status notes are preserved under `references/`; the recovered original must be checked before submission, including the actual deadline and Challenge grading arrangements.

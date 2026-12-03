@@ -1,16 +1,24 @@
 # 项目状态
 
-更新日期：2026-11-10（Asia/Kuala_Lumpur）
+更新日期：2026-12-03（Asia/Kuala_Lumpur）
 
 ## 已确定
 
 - 用户选择 Python；老师允许使用 Python。
 - 最终代码（含注释/文档字符串）、界面/提示、图表/图注、提交README、报告与演示材料统一使用英文。用户沟通和内部交接可保留中文；共享规则已写入AGENTS.md，适用于两个专项对话。
-- 正式音乐尚未选择。本轮先用合成信号搭建和验证音频分析及三段 IIR 均衡器。
+- 2026-12-03 将正式曲目切换为 Bruno Mars 的《Runaway Baby》。完整 MP3 已导入，曲名、艺人与专辑标签见 `report/music_review_runaway_baby.json`。发行及下载来源待核实。
 - 三个对话均已建立：主对话：DSP 实现与整合；专项对话：报告与参考文献；专项对话：实时播放器与界面。
 - 共同要求、阶段验收与初始设计记录在 `PROJECT_PLAN.md`；运行规则记录在 `AGENTS.md`。
 
-## 本轮已完成
+## 《Runaway Baby》音乐分析（2026-12-03）
+
+- 原 MP3 保存在 `audio/original/Runaway Baby - Bruno Mars.mp3`，与用户提供的文件逐字节一致。解码为 44,100 Hz、双声道、6,543,118 帧，共 148.370023 s。输入为 128 kbps MPEG Layer III，分析结论适用于该文件。
+- 整曲输出在 `outputs/music/bruno_mars_runaway_baby/full_song/`。原信号浮点解码峰值为 +1.154797 FS，位于 87.109229 s 的第 1 声道。最强 STFT 点为 818.262 Hz、25.249048 s。按 −40 dB 相对阈值估计的最高显著频率为 16.473 kHz、47.413288 s。
+- 演示片段为原曲 29.0–51.0 s，位于 `outputs/music/bruno_mars_runaway_baby/demo_excerpt/`。片段的低、中、高频 Welch 功率占比为 36.18%、60.08%、3.74%。整曲与片段各自计算共同导出衰减，均约 −5.948 dB。
+- 已查看 8 张英文图表并重新读取全部 10 个输出 WAV，核实 24-bit PCM、时长、采样率、声道与解码峰值。两组 0 dB 文件与各自的原声对照片段逐字节一致。实测检查和 55 项通过的测试日志位于 `outputs/music/bruno_mars_runaway_baby/`。
+- 英文报告已加入整曲数据、图表和实机验证。英文演示指南与截图见 `docs/RUNAWAY_BABY_LIVE_DEMO.md` 和 `outputs/player_music/runaway_baby_2026-12-03/`。用户听感待记录。
+
+## 既有合成验证与实现
 
 - 私有 `.venv/` 已建立：Python 3.12.14、NumPy 2.5.4、SciPy 1.18.1、Matplotlib 3.11.2、SoundFile 0.14.0；精确依赖版本见 `requirements-lock.txt`。
 - 音频读写、样本对齐裁剪、来源哈希、峰值/RMS/DC/时频分析、三级 IIR、流式固定参数处理器、离线对比和统一防削波导出已实现。
@@ -39,8 +47,8 @@
 
 - 系统 `/usr/bin/python3` 因未接受 Xcode 许可证无法使用，本项目改用已存在的 Codex bundled Python 建立独立环境，没有修改系统 Python 或接受许可证。
 - uv 在沙箱中读取 macOS 系统配置时崩溃，获准在沙箱外创建项目环境和安装依赖后成功。无需为日常 demo/test 重新安装依赖。
-- 原始作业 PDF 的旧路径已不可用；要求依据先前读取记录。已将原有页面渲染副本保存在 `references/assignment_page_1.png`，恢复 PDF 后需复核。
-- 正式音乐分析尚未进行；原12秒合成示例已收到用户试听反馈及可见英文界面截图，新60秒示例与旁路控件的实际听感/截图仍待用户确认。实时设备输出与Tk控件检查已有记录。报告专项已完成工作稿、需求对照和7项来源整理，完整性与最终适用性仍需结合正式实验确认。
+- 已恢复并核对原始作业 PDF，仓库保存页面副本 `references/assignment_page_1.png`。
+- 已有短时合成实机输出、Tk控件检查和用户对新版合成试听的反馈。报告专项已完成工作稿、需求对照和7项来源整理，仍须接入音乐实验数据。
 
 ## 主对话接收专项与集成验收（2026-11-10）
 
@@ -71,10 +79,16 @@
 
 ## 下一步与待补充
 
-GitHub协作已发布：私有仓库 https://github.com/shuiliufu-design/ecc3852-audio-equalizer ，主分支main。本次按用户要求只上传、不邀请协作者。首个提交adcf5f9已成功推送，远端SHA核对一致；该提交包含89个文件约4.42 MiB，从提交重新导出后55项测试通过（1.564 s）。验证日志outputs/github/fresh_checkout_validation.log。虚拟环境、缓存、临时文件、原始歌曲和可再生大型音频均已排除，保留原12秒合成基线。已补英文CONTRIBUTING.md、docs/TEAM_SETUP.md、README克隆入口和PR模板。GitHub CLI已通过用户授权登录，后续组员可在获得仓库权限后克隆、分支开发并提交PR。
+1. 使用 22 秒演示片段记录实际听感、音量设定和试听设备。
+2. 验证课堂播放设备和较长连续播放，并补核 MP3 来源。
+3. 完成英文报告最终排版、小组贡献记录及作业提交安排。
 
-1. 新合成示例的基本听感差异已获用户确认；接下来选择正式歌曲，保留原文件和来源，再开展音乐实验，当前无音乐结论。
-2. 用户可运行 `.venv/bin/python play.py` 完成可见界面检查、实际听感记录和较长时间音乐播放；当前实机证据为合成音频的短时验证，见 `PLAYER_HANDOFF.md`。
-3. 报告已有工作稿、方法、合成验证和来源；有正式音乐结果后填写音乐结果与讨论，并按INTEGRATION_REVIEW.md使用新版字段语义。
-4. 用户选择正式音乐后记录来源和使用范围，保存原文件并运行音乐实验。
-5. 恢复作业原 PDF 至 references/，重新核对要求；确认课程实际截止日期和 Challenge 评分安排。
+## Runaway Baby 实机与英文界面验证（2026-12-03）
+
+- 本轮只验证新正式曲目Bruno Mars《Runaway Baby》的指定原声WAV：`outputs/music/bruno_mars_runaway_baby/demo_excerpt/comparison_original.wav`，对应原曲29–51秒，22秒、44.1 kHz双声道、PCM24、970,200帧。SHA-256为`7151253208f0d7e546459a5c2531e2593d8ddd8ff48cf6acf366dedd72920ade`。
+- WAV已有共同导出衰减−5.948441614 dB；本轮播放固定增益另加−18 dB。使用真实MacBook Air扬声器（本次设备索引3）、512帧块长，完成两遍完整22秒：加载、Bass+6/Mid−6/Treble+6独立切换、平直/恢复、重置、暂停/继续、准确EOF排空、直接重播、Stop回到0。
+- 最终脚本记录：累计欠载0、峰值保护触发0，保护前最高峰0.1101950105 FS；PortAudio报告输出延迟246.258503 ms，单块DSP/输出准备最大耗时6.866708 ms。输入哈希前后一致。无麦克风录音，也没有代理人工听感判断。
+- 实际英文GUI另完成原生Open对话框精确选取新曲WAV、22秒时长显示、Bass+12/Mid−12/Treble−12播放中独立调节、Treble+12下Bypass勾选和取消保留设置、EOF及重播再次结束、停止重置。使用CUA键盘导航，实际截图已检查布局和英文控件可读；临时本地.app包装只用于让桌面工具识别现有Tk窗口，位于tmp/，测试窗口已关闭。
+- 验证脚本`check_music_playback.py`的最低时长门槛从24秒改为20秒，因为最后预定暂停在17秒，22秒足够继续及排空。未改生产player/gui/play入口、均衡器、共享config、原音频或已有音乐实验输出。
+- `.venv/bin/python -B run.py test`实际55项通过，1.448秒。新证据独立保存`outputs/player_music/runaway_baby_2026-12-03/`：`device_check.json`、`ui_observations.json`、实际截图、`validation.log`和`evidence_manifest.json`。
+- 英文个人演示顺序：`docs/RUNAWAY_BABY_LIVE_DEMO.md`；完整交接和可复制摘要：`PLAYER_RUNAWAY_BABY_HANDOFF.md`。用户将亲自试听反馈；各频段/Bypass是否可辨、失真/爆音、系统音量、课堂设备和长时音乐稳定性仍待确认。不能将前曲或合成反馈写成新曲听感，也不自动完成来源审核/报告状态。

@@ -15,6 +15,7 @@ from .equalizer import frequency_response
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False,
                      "axes.spines.right": False, "figure.dpi": 130})
 COLORS = ["#475569", "#d97706", "#0d9488", "#7c3aed"]
+MAX_SPECTROGRAM_TIME_COLUMNS = 1200
 
 
 def _save(fig, directory, name):
@@ -83,11 +84,25 @@ def plot_comparisons(original_spectrum, spectra_by_name, directory, label):
     fig, axes = plt.subplots(len(all_spectra), 1, figsize=(11, 2.3 * len(all_spectra)),
                              sharex=True, sharey=True, constrained_layout=True)
     for ax, (name, spectrum) in zip(axes, all_spectra):
-        heat = ax.pcolormesh(spectrum.times_s, spectrum.frequencies_hz / 1000,
-                            10 * np.log10(np.maximum(spectrum.power_psd, 1e-16)),
+        times = spectrum.times_s
+        frequencies = spectrum.frequencies_hz / 1000
+        power = spectrum.power_psd
+        if times.size > MAX_SPECTROGRAM_TIME_COLUMNS:
+            # Bound the plot mesh for long tracks while retaining brief peaks.
+            # The spectral measurements still use every STFT frame.
+            boundaries = np.linspace(0, times.size, MAX_SPECTROGRAM_TIME_COLUMNS + 1, dtype=int)
+            power = np.maximum.reduceat(power, boundaries[:-1], axis=1)
+            step = times[1] - times[0]
+            times = times[0] + (boundaries - 0.5) * step
+            frequency_step = frequencies[1] - frequencies[0]
+            frequencies = frequencies[0] + (np.arange(frequencies.size + 1) - 0.5) * frequency_step
+        heat = ax.pcolormesh(times, frequencies, 10 * np.log10(np.maximum(power, 1e-16)),
                             vmin=vmin, vmax=vmax, cmap="magma", shading="auto", rasterized=True)
         ax.set(ylabel="Frequency (kHz)", title=name.replace("_", " "))
     axes[-1].set_xlabel("Window center from selected segment start (s)")
-    fig.suptitle(f"{label} | STFT PSD, common color scale")
+    title = f"{label} | STFT PSD, common color scale"
+    if any(spectrum.times_s.size > MAX_SPECTROGRAM_TIME_COLUMNS for _, spectrum in all_spectra):
+        title += "\nPeak PSD within each displayed time interval"
+    fig.suptitle(title)
     fig.colorbar(heat, ax=axes, label="PSD (dB re 1 FS²/Hz)", shrink=0.8)
     _save(fig, directory, "04_spectrogram_comparison.png")

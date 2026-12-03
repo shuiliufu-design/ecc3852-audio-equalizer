@@ -1,0 +1,62 @@
+{
+  "record_kind": "music_source_and_experiment_review",
+  "status": "analysis_completed_source_review_pending",
+  "selection_date_local": "2026-12-03",
+  "note": "Whole-song analysis, demonstration exports and short-excerpt device and GUI checks are complete. Release and acquisition provenance and human listening observations are pending.",
+  "song": {
+    "title": "Runaway Baby",
+    "artist_or_author": "Bruno Mars",
+    "version": "Album recording; embedded album tag: Doo-Wops & Hooligans (Deluxe Version)",
+    "reference_url": "https://www.youtube.com/watch?v=dY5Vkuo-QRo",
+    "source_url_or_acquisition_method": "User-supplied MP3. Release and acquisition provenance remain unverified.",
+    "acquisition_date_local": null
+  },
+  "source_file": {
+    "path": "audio/original/Runaway Baby - Bruno Mars.mp3",
+    "sha256": "c697b024666324263c4812e6dae03f99f6a5cb1f83b6d79888ce2e683efa6274",
+    "codec": "MPEG Layer III",
+    "bit_rate_kbps": 128,
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "decoded_samples_per_channel": 6543118,
+    "duration_s": 148.37002267573695,
+    "source_confirmation_date_local": null,
+    "source_confirmation_evidence": "Embedded title, artist and album tags identify the selected recording. The preserved local copy matched the supplied MP3 byte for byte."
+  },
+  "experiment": {
+    "actual_start_sample": 0,
+    "actual_end_sample_exclusive": 6543118,
+    "segment_choice_rationale": "The full recording provides the source for the song-wide waveform, Welch PSD, STFT and equalizer measurements.",
+    "output_directory": "outputs/music/bruno_mars_runaway_baby/full_song",
+    "results_sha256": "cee09c35ca31763bec7464877cf0510598598363e3ba6f318cc4c3286a7bcab6",
+    "config_used_sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+    "command": ".venv/bin/python run.py process 'audio/original/Runaway Baby - Bruno Mars.mp3' --output outputs/music/bruno_mars_runaway_baby/full_song"
+  },
+  "demo_excerpt": {
+    "actual_start_sample": 1278900,
+    "actual_end_sample_exclusive": 2249100,
+    "start_s": 29.0,
+    "end_s_exclusive": 51.0,
+    "segment_choice_rationale": "A short passage spanning the first chorus with measurable power in all three analysis bands.",
+    "output_directory": "outputs/music/bruno_mars_runaway_baby/demo_excerpt",
+    "results_sha256": "dfae9071406415fe16fbb18407ad6179991996d26b48ea35f3557aac3e83a34b",
+    "config_used_sha256": "ea5e7388e026be2dc27197c4a5c93d929fb482acf04ad2d5f8db0f06cb657eb5",
+    "command": ".venv/bin/python run.py process 'audio/original/Runaway Baby - Bruno Mars.mp3' --start 29 --duration 22 --output outputs/music/bruno_mars_runaway_baby/demo_excerpt"
+  },
+  "completion": {
+    "source_confirmed": false,
+    "music_analysis_completed": true,
+    "design_rationale_recorded": false,
+    "human_listening_recorded": false,
+    "gui_screenshot_reviewed": true,
+    "longer_music_playback_checked": false,
+    "report_updated": true
+  },
+  "publication": {
+    "description": "Shared results use repository-relative source paths.",
+    "original_result_sha256": {
+      "outputs/music/bruno_mars_runaway_baby/full_song/results.json": "5a59ddea9ea8012354263cbbfa5882c5e950ec4747ec84b384e2162647da54e3",
+      "outputs/music/bruno_mars_runaway_baby/demo_excerpt/results.json": "8452120f83789bd55e1a652acd08cf586d663ca42e6f5ddbe1bfed4d29b25b59"
+    }
+  }
+}
